@@ -75,6 +75,8 @@ async function createRuntimeHarness(language) {
     button,
     difficulty,
     marketing,
+    whatsapp,
+    consent,
     fetchCalls: () => fetchCalls,
     form,
     goal,
