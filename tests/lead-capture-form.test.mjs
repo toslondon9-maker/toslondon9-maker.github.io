@@ -14,9 +14,9 @@ async function createRuntimeHarness(language) {
   const whatsapp = createControl("whatsapp", "+34611223345");
   const consent = createControl("consent", "on", { type: "checkbox", checked: true });
   const marketing = createControl("emailMarketing", "on", { type: "checkbox", checked: true });
-  const required = [firstName, surname, email, whatsapp, consent];
-  const labels = ["first", "last", "email", "whatsapp", "goal", "difficulty", "consent", "marketing"].map((leadLabel) => ({ dataset: { leadLabel }, textContent: "" }));
-  const placeholders = [firstName, surname, email, whatsapp, goal, difficulty].map((input) => ({ ...input, dataset: { leadPlaceholder: input.name }, placeholder: "" }));
+  const required = [firstName, email];
+  const labels = ["first", "email", "whatsapp", "goal", "difficulty", "consent", "marketing"].map((leadLabel) => ({ dataset: { leadLabel }, textContent: "" }));
+  const placeholders = [firstName, email, whatsapp, goal, difficulty].map((input) => ({ ...input, dataset: { leadPlaceholder: input.name }, placeholder: "" }));
   const status = { textContent: "", focus() { this.focused += 1; }, focused: 0 };
   const button = { disabled: true, type: "button", textContent: "" };
   const listeners = new Map();
@@ -145,10 +145,14 @@ test("visible registration labels and success choices change when the language r
   assert.match(successFree.textContent, /No es necesario comprar/); assert.equal(successPrompt.textContent, "Elige cómo te gustaría continuar."); assert.match(successNextSteps.textContent, /Qué ocurre después/); assert.equal(successAction.textContent, "COMPLETAR ONLINE"); assert.equal(successDownload.textContent, "DESCARGAR EL CUADERNO (PDF)"); assert.match(successWhatsapp.textContent, /WHATSAPP/); assert.equal(successWhatsapp.href, bookingCallHref("34611223345")); assert.equal(successNote.textContent, "Puedes usar una opción, o ambas.");
 });
 
-test("browser validation permits blank optional qualifying answers", async () => {
+test("browser validation permits missing surname, WhatsApp and WhatsApp consent", async () => {
   const runtime = await createRuntimeHarness("en");
 
   try {
+    assert.equal(formCopy.en.whatsapp.includes("optional"), true);
+    assert.equal(formCopy.en.consent.includes("optional"), true);
+    runtime.whatsapp.value = "";
+    runtime.consent.checked = false;
     assert.equal(runtime.labels.find((label) => label.dataset.leadLabel === "goal").textContent.includes("(optional)"), true);
     await runtime.submit();
     assert.equal(runtime.fetchCalls(), 1);
@@ -159,6 +163,10 @@ test("browser validation permits blank optional qualifying answers", async () =>
     assert.equal(runtime.labels.find((label) => label.dataset.leadLabel === "difficulty").textContent.includes("(opcional)"), true);
     await runtime.submit();
     assert.equal(runtime.fetchCalls(), 2);
+    runtime.whatsapp.value = "123";
+    await runtime.submit();
+    assert.equal(runtime.fetchCalls(), 3);
+    assert.match(runtime.status.textContent, /country code/i);
   } finally {
     runtime.restore();
   }
