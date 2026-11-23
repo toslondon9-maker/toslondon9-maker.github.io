@@ -165,8 +165,8 @@ test("browser validation permits missing surname, WhatsApp and WhatsApp consent"
     assert.equal(runtime.fetchCalls(), 2);
     runtime.whatsapp.value = "123";
     await runtime.submit();
-    assert.equal(runtime.fetchCalls(), 3);
-    assert.match(runtime.status.textContent, /country code/i);
+    assert.equal(runtime.fetchCalls(), 2);
+    assert.match(runtime.status.textContent, /country code|código de país/i);
   } finally {
     runtime.restore();
   }
