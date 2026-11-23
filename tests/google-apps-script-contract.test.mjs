@@ -41,7 +41,7 @@ function receiver({ now = new Date("2026-09-04T10:00:00Z"), emailFailure = false
 
 test("Apps Script receiver rejects direct malformed input after secret validation", () => {
   const app = receiver({ sequenceMode: "live" });
-  assert.deepEqual(app.submit(lead({ firstName: "", goal: "", consent: false })), { ok: false, code: "invalid" });
+  assert.deepEqual(app.submit(lead({ submissionId: "invalid-id", goal: "", consent: false })), { ok: false, code: "invalid" });
   assert.deepEqual(app.submit(lead({ email: "not-an-email" })), { ok: false, code: "invalid" });
   assert.deepEqual(app.submit(lead({ whatsapp: "611223345" })), { ok: false, code: "invalid" });
   assert.deepEqual(app.submit(lead({ sourcePage: "/other/" })), { ok: false, code: "invalid" });
