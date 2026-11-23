@@ -22,17 +22,17 @@ function normaliseLead(request) { return { submissionId: text(request.submission
 function validLead(request, nowMs) {
   const lead = normaliseLead(request);
   if (!LEAD_UUID.test(lead.submissionId) || lead.website || lead.sourcePage !== "/start-free/" || ["en", "es"].indexOf(lead.language) === -1) return null;
-  if (!lead.firstName || !lead.surname || lead.firstName.length > LEAD_LIMITS.name || lead.surname.length > LEAD_LIMITS.name) return null;
+  if (!lead.firstName || lead.firstName.length > LEAD_LIMITS.name || lead.surname.length > LEAD_LIMITS.name) return null;
   if (!LEAD_EMAIL.test(lead.email) || lead.email.length > LEAD_LIMITS.email) return null;
-  if (!LEAD_WHATSAPP.test(lead.whatsapp) || lead.whatsapp.length > LEAD_LIMITS.whatsapp) return null;
+  if ((lead.whatsapp && !LEAD_WHATSAPP.test(lead.whatsapp)) || lead.whatsapp.length > LEAD_LIMITS.whatsapp) return null;
   if (lead.goal.length > LEAD_LIMITS.message || lead.difficulty.length > LEAD_LIMITS.message) return null;
-  if (!lead.consent || typeof request.emailMarketing !== "boolean") return null;
+  if (typeof request.consent !== "boolean" || typeof request.emailMarketing !== "boolean") return null;
   if (lead.affiliate_code && !/^[a-zA-Z0-9_-]{1,40}$/.test(lead.affiliate_code)) return null;
   if (!isFinite(lead.submittedAtMs) || lead.submittedAtMs > nowMs || nowMs - lead.submittedAtMs < 3000) return null;
   return lead;
 }
 function dedupeKey(lead) {
-  const bytes = Utilities.computeDigest(Utilities.DigestAlgorithm.SHA_256, lead.email + "\n" + lead.whatsapp);
+  const bytes = Utilities.computeDigest(Utilities.DigestAlgorithm.SHA_256, lead.email);
   return bytes.map(function(byte) { const value = byte < 0 ? byte + 256 : byte; return ("0" + value.toString(16)).slice(-2); }).join("");
 }
 function priorNotification(row) { return row[LEAD_COLUMN_INDEX.welcomeStatus] === "sent" || row[LEAD_COLUMN_INDEX.welcomeStatus] === "Sent" || row[LEAD_COLUMN_INDEX.notification] === "Sent" ? "sent" : "pending"; }

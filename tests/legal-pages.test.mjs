@@ -16,10 +16,10 @@ test("Privacy page gives visitors the dated, practical privacy information they 
   assert.match(page.body, /No names, emails, WhatsApp numbers, goals, difficulties or form-answer content is sent to Google Analytics/i);
   assert.match(page.body, /change your choice at any time using Analytics preferences/i);
   assert.match(page.body, /tariq@unleashyourpowerwithtariq\.com/);
-  assert.match(page.body, /first name, surname, email address, WhatsApp number/i);
+  assert.match(page.body, /first name and email address/i);
   assert.match(page.body, /private Google Sheet/i);
   assert.match(page.body, /email marketing/i);
-  assert.match(page.body, /yes-or-no choice about optional email marketing/i);
+  assert.match(page.body, /optionally provide a WhatsApp number and separately choose whether Tariq may contact you/i);
   assert.match(page.body, /access, correction or deletion/i);
   assert.doesNotMatch(page.body, /100% GDPR compliant/i);
 });

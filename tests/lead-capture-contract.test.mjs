@@ -29,7 +29,7 @@ const validLead = Object.freeze({
 
 test("lead contract accepts the approved shape and rejects unsafe input", () => {
   assert.deepEqual(validateLeadPayload(validLead, now), { ok: true });
-  assert.equal(validateLeadPayload({ ...validLead, consent: false }, now).code, "consent-required");
+  assert.deepEqual(validateLeadPayload({ ...validLead, surname: "", whatsapp: "", consent: false }, now), { ok: true });
   assert.equal(validateLeadPayload({ ...validLead, whatsapp: "611223345" }, now).code, "invalid-whatsapp");
   assert.equal(validateLeadPayload({ ...validLead, website: "bot" }, now).code, "invalid-request");
   assert.equal(sanitizeSpreadsheetValue("=SUM(A1:A2)"), "'=SUM(A1:A2)");
@@ -50,10 +50,10 @@ test("lead contract retains the explicit optional email-marketing choice", () =>
   assert.equal(declined.emailMarketing, false);
 });
 
-test("goal and difficulty are optional while identity and WhatsApp consent remain required", () => {
+test("only first name and email are required; WhatsApp and contact consent are optional", () => {
   assert.equal(validateLeadPayload({ ...validLead, goal: "", difficulty: "" }, now).ok, true);
   assert.equal(validateLeadPayload({ ...validLead, firstName: "" }, now).ok, false);
-  assert.equal(validateLeadPayload({ ...validLead, consent: false }, now).ok, false);
+  assert.equal(validateLeadPayload({ ...validLead, surname: "", whatsapp: "", consent: false }, now).ok, true);
 });
 
 test("browser submission timestamp clears the server completion-time threshold", () => {
