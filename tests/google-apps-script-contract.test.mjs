@@ -41,12 +41,20 @@ function receiver({ now = new Date("2026-09-04T10:00:00Z"), emailFailure = false
 
 test("Apps Script receiver rejects direct malformed input after secret validation", () => {
   const app = receiver({ sequenceMode: "live" });
-  assert.deepEqual(app.submit(lead({ goal: "", consent: false })), { ok: false, code: "invalid" });
+  assert.deepEqual(app.submit(lead({ firstName: "", goal: "", consent: false })), { ok: false, code: "invalid" });
   assert.deepEqual(app.submit(lead({ email: "not-an-email" })), { ok: false, code: "invalid" });
   assert.deepEqual(app.submit(lead({ whatsapp: "611223345" })), { ok: false, code: "invalid" });
   assert.deepEqual(app.submit(lead({ sourcePage: "/other/" })), { ok: false, code: "invalid" });
   assert.deepEqual(app.submit(lead({ language: "fr" })), { ok: false, code: "invalid" });
   assert.equal(app.rows.length, 0);
+});
+
+test("Apps Script receiver accepts registration without surname, WhatsApp or WhatsApp contact consent", () => {
+  const app = receiver();
+  assert.deepEqual(app.submit(lead({ surname: "", whatsapp: "", consent: false })), { ok: true, stored: true, notification: "sent" });
+  assert.equal(app.rows[1][3], "");
+  assert.equal(app.rows[1][5], "");
+  assert.equal(app.rows[1][8], false);
 });
 
 test("Apps Script receiver accepts a blank goal after secret validation", () => {
