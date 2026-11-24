@@ -20,6 +20,7 @@ const footerDestinations = [
   ...headerDestinations,
   "/faq/",
   "/contact/",
+  "/podcasts/",
 ];
 
 test("header presents the simplified conversion path and Refer & Earn link", () => {
@@ -61,6 +62,13 @@ test("footer includes mission, primary routes, policies, language and copyright"
   assert.match(html, /href="\/terms\/"/);
   assert.match(html, />EN<.*>ES</s);
   assert.match(html, /© \d{4} Unleash Your Power/);
+});
+
+test("footer exposes Podcasts in the main footer navigation in both languages", () => {
+  const english = renderFooter({ language: "en" });
+  const spanish = renderFooter({ language: "es" });
+  assert.match(english, /<a href="\\/podcasts\/"[^>]*data-i18n="nav.podcasts">Podcasts<\\/a>/);
+  assert.match(spanish, /<a href="\\/podcasts\/"[^>]*data-i18n="nav.podcasts">Podcasts<\\/a>/);
 });
 
 test("footer includes one accessible X social link in English and Spanish", () => {
