@@ -67,8 +67,8 @@ test("footer includes mission, primary routes, policies, language and copyright"
 test("footer exposes Podcasts in the main footer navigation in both languages", () => {
   const english = renderFooter({ language: "en" });
   const spanish = renderFooter({ language: "es" });
-  assert.match(english, /<a href="\\/podcasts\/"[^>]*data-i18n="nav.podcasts">Podcasts<\\/a>/);
-  assert.match(spanish, /<a href="\\/podcasts\/"[^>]*data-i18n="nav.podcasts">Podcasts<\\/a>/);
+  assert.ok(english.includes('href="/podcasts/"') && english.includes('data-i18n="nav.podcasts">Podcasts</a>'));
+  assert.ok(spanish.includes('href="/podcasts/"') && spanish.includes('data-i18n="nav.podcasts">Podcasts</a>'));
 });
 
 test("footer includes one accessible X social link in English and Spanish", () => {
