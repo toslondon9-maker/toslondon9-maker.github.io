@@ -4998,8 +4998,9 @@ body {
 
 .sevenDayDashboard__heroVisual img {
   width: 100%;
-  aspect-ratio: 4 / 5;
-  object-fit: cover;
+  height: auto;
+  aspect-ratio: auto;
+  object-fit: contain;
 }
 
 .sevenDayDashboard__how {
