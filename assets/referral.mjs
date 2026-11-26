@@ -55,14 +55,72 @@ function initReferral() {
   copyLink?.addEventListener("click", async () => { const copied = await copyAffiliateLink(link?.href || startFreeUrl); if (linkStatus) linkStatus.textContent = copied ? "Copied!" : "Copy unavailable — select the link to copy it."; });
   openLink?.addEventListener("click", () => { if (link) window.open(link.href, "_blank", "noopener,noreferrer"); });
   const application = document.querySelector("[data-affiliate-application]");
-  application?.addEventListener("submit", (event) => {
+  application?.addEventListener("submit", async (event) => {
     event.preventDefault();
+    const applicationStatus = application.querySelector("[data-affiliate-application-status]");
+    if (!application.checkValidity()) {
+      application.reportValidity();
+      if (applicationStatus) applicationStatus.textContent = "Please complete the required fields and accept the affiliate terms.";
+      return;
+    }
     const values = Object.fromEntries(new FormData(application));
     const recipient = application.dataset.affiliateApplicationEmail || "tariq@unleashyourpowerwithtariq.com";
-    const subject = encodeURIComponent("Unleash Your Power affiliate application");
-    const body = encodeURIComponent("Name: " + (values.firstName || "") + " " + (values.surname || "") + "\nEmail: " + (values.email || "") + "\nPartner type: " + (values.partnerType || "") + "\nWhatsApp: " + (values.whatsapp || "") + "\nWebsite / social / community: " + (values.platform || "") + "\nOrganisation: " + (values.organisation || "") + "\nIdea: " + (values.plan || ""));
-    window.location.href = `mailto:${recipient}?subject=${subject}&body=${body}`;
-    const applicationStatus = application.querySelector("[data-affiliate-application-status]"); if (applicationStatus) applicationStatus.textContent = "Your email draft is ready. Please send it to complete your application.";
+    const subjectText = "Unleash Your Power affiliate application";
+    const bodyText = [
+      "UNLEASH YOUR POWER — AFFILIATE APPLICATION",
+      "",
+      "Name: " + (values.firstName || "") + " " + (values.surname || ""),
+      "Email: " + (values.email || ""),
+      "Partner type: " + (values.partnerType || ""),
+      "WhatsApp: " + (values.whatsapp || ""),
+      "Website / social / community: " + (values.platform || ""),
+      "Organisation: " + (values.organisation || ""),
+      "Idea: " + (values.plan || ""),
+      "",
+      "Terms acknowledged: " + (values.terms ? "Yes" : "No"),
+    ].join("\n");
+    const mailto = "mailto:" + recipient + "?subject=" + encodeURIComponent(subjectText) + "&body=" + encodeURIComponent(bodyText);
+    let fallback = application.querySelector("[data-affiliate-email-fallback]");
+    if (!fallback) {
+      fallback = document.createElement("section");
+      fallback.dataset.affiliateEmailFallback = "";
+      fallback.className = "affiliateApplication__fallback";
+      fallback.setAttribute("aria-live", "polite");
+      const heading = document.createElement("strong");
+      heading.textContent = "If your email app did not open";
+      const explanation = document.createElement("p");
+      explanation.textContent = "Your application has not been sent yet. Copy the application details below, then email them to " + recipient + ".";
+      const copyButton = document.createElement("button");
+      copyButton.type = "button";
+      copyButton.className = "button--secondary";
+      copyButton.textContent = "COPY APPLICATION DETAILS";
+      const emailLink = document.createElement("a");
+      emailLink.href = "mailto:" + recipient;
+      emailLink.textContent = "Email " + recipient;
+      const details = document.createElement("textarea");
+      details.readOnly = true;
+      details.rows = 10;
+      details.setAttribute("aria-label", "Affiliate application details to copy");
+      details.value = bodyText;
+      copyButton.addEventListener("click", async () => {
+        try {
+          if (navigator.clipboard?.writeText) await navigator.clipboard.writeText(details.value);
+          else { details.focus(); details.select(); if (!document.execCommand("copy")) throw new Error("copy unavailable"); }
+          copyButton.textContent = "COPIED — NOW EMAIL UYP";
+        } catch {
+          details.focus(); details.select();
+          copyButton.textContent = "SELECTED — COPY THE TEXT";
+        }
+      });
+      fallback.append(heading, explanation, copyButton, emailLink, details);
+      application.append(fallback);
+    } else {
+      const details = fallback.querySelector("textarea");
+      if (details) details.value = bodyText;
+    }
+    if (applicationStatus) applicationStatus.textContent = "Opening your email app. Your application is only received after you send the email. If nothing opens, use the copy option below.";
+    window.location.href = mailto;
+    fallback.scrollIntoView?.({ behavior: "smooth", block: "nearest" });
   });
 }
 

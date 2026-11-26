@@ -317,3 +317,33 @@
     transition: none;
   }
 }
+
+
+/* Accessible recovery path when a visitor's device cannot open mailto links. */
+.affiliateApplication__fallback {
+  display: grid;
+  gap: 0.85rem;
+  margin-top: 1rem;
+  padding: 1rem;
+  border: 1px solid var(--gold, #b99548);
+  border-radius: 0.9rem;
+  background: var(--cream, #f8f2e7);
+  color: var(--navy, #102535);
+  overflow-wrap: anywhere;
+}
+.affiliateApplication__fallback textarea {
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  padding: 0.8rem;
+  border: 1px solid var(--gold, #b99548);
+  border-radius: 0.5rem;
+  font: inherit;
+  font-size: 0.95rem;
+}
+.affiliateApplication__fallback a {
+  color: inherit;
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
