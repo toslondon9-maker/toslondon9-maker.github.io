@@ -41,6 +41,12 @@ test("the partner enquiry stays lightweight and supports all three partner types
   assert.match(page.body, /value="Community or strategic partner"/);
   assert.match(page.body, /SEND PARTNER ENQUIRY/);
   assert.match(page.body, /Bespoke campaigns, paid advertising or custom marketing work are discussed separately/);
+  const referralScript = await readFile(new URL("../assets/referral.mjs", import.meta.url), "utf8");
+  assert.match(referralScript, /application\.checkValidity\(\)/);
+  assert.match(referralScript, /data-affiliate-email-fallback/);
+  assert.match(referralScript, /COPY APPLICATION DETAILS/);
+  assert.match(referralScript, /Your application has not been sent yet/);
+
 });
 
 
