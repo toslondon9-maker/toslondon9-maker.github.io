@@ -56,7 +56,7 @@ const app = { async fetch(request, env) {
     const valid = payload?.type === "affiliate_application" && /^[0-9a-f-]{36}$/i.test(payload.submissionId ?? "")
       && fields.every((key) => typeof payload[key] === "string" && payload[key].trim().length > 0)
       && payload.firstName.length <= 80 && payload.surname.length <= 80
-      && /^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$/.test(payload.email) && payload.email.length <= 254
+      && /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(payload.email) && payload.email.length <= 254
       && payload.partnerType.length <= 120 && (payload.whatsapp ?? "").length <= 32
       && (payload.platform ?? "").length <= 500 && (payload.organisation ?? "").length <= 160
       && payload.plan.length <= 2000 && payload.terms === true && payload.website === "";
