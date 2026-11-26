@@ -14,6 +14,7 @@ import "./build-master-key-deep-dive-pdf.mjs";
 const repositoryRoot = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const previewRoot = path.join(repositoryRoot, ".build-preview");
 const runtimeFiles = Object.freeze([
+  "uyp-home-hero.jpg",
   "assets/index-Bgwsdhov.css",
   "assets/curriculum.mjs",
   "assets/ai-mentors.mjs",
