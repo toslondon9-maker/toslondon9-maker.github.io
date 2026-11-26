@@ -22,7 +22,7 @@ export function podcastsPage(data = siteData, language = "en") {
           <img src="/images/tariq-happiness-harmony.png" alt="Tariq Saddique, founder of Unleash Your Power" width="900" height="1100" loading="lazy">
         </figure>
       </section>
-      <section class="podcastsFeatured">
+      <section id="featured-interview" class="podcastsFeatured">
         <div class="podcastsSectionIntro">
           <p class="eyebrow" data-i18n="${key}.featuredEyebrow">${escapeHtml(t(`${key}.featuredEyebrow`, language))}</p>
           <h2 data-i18n="${key}.featuredHeading">${escapeHtml(t(`${key}.featuredHeading`, language))}</h2>
