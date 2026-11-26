@@ -36,12 +36,14 @@ export async function readBodyLimited(request, maximum = MAX_LEAD_REQUEST_BYTES)
   return new TextDecoder().decode(bytes);
 }
 const app = { async fetch(request, env) {
-  const isLeadPost = request.method === "POST" && new URL(request.url).pathname === "/lead";
+  const pathname = new URL(request.url).pathname;
+  const isLeadPost = request.method === "POST" && ["/lead", "/affiliate"].includes(pathname);
+  const isAffiliate = pathname === "/affiliate";
   const requestId = isLeadPost ? newRequestId() : "";
   const origin = allowedOrigin(request, env);
   if (!origin) return response({ ok: false, code: "unavailable" }, 403, null, requestId, isLeadPost ? "origin_rejected" : "");
-  if (request.method === "OPTIONS" && new URL(request.url).pathname === "/lead") return new Response(null, { status: 204, headers: corsHeaders(origin) });
-  if (request.method !== "POST" || new URL(request.url).pathname !== "/lead" || !request.headers.get("content-type")?.toLowerCase().startsWith("application/json")) return response({ ok: false, code: "unavailable" }, 404, origin, requestId, isLeadPost ? "invalid" : "");
+  if (request.method === "OPTIONS" && ["/lead", "/affiliate"].includes(pathname)) return new Response(null, { status: 204, headers: corsHeaders(origin) });
+  if (request.method !== "POST" || !["/lead", "/affiliate"].includes(pathname) || !request.headers.get("content-type")?.toLowerCase().startsWith("application/json")) return response({ ok: false, code: "unavailable" }, 404, origin, requestId, isLeadPost ? "invalid" : "");
   const length = Number(request.headers.get("content-length"));
   if (Number.isFinite(length) && length > MAX_LEAD_REQUEST_BYTES) return response({ ok: false, code: "unavailable" }, 413, origin, requestId, "invalid");
   if (!configured(env)) return response({ ok: false, code: "unavailable" }, 503, origin, requestId, "upstream_error");
@@ -49,7 +51,17 @@ const app = { async fetch(request, env) {
   if (!limit?.success) return response({ ok: false, code: "unavailable" }, 429, origin, requestId, "rate_limited");
   let body; try { body = await readBodyLimited(request); } catch (error) { if (error instanceof RequestTooLargeError) return response({ ok: false, code: "unavailable" }, 413, origin, requestId, "invalid"); return response({ ok: false, code: "unavailable" }, 400, origin, requestId, "invalid"); }
   let payload; try { payload = JSON.parse(body); } catch { return response({ ok: false, code: "invalid" }, 400, origin, requestId, "invalid"); }
-  if (!validateLeadPayload(payload).ok) return response({ ok: false, code: "invalid" }, 400, origin, requestId, "invalid");
+  if (isAffiliate) {
+    const fields = ["firstName", "surname", "email", "partnerType", "plan"];
+    const valid = payload?.type === "affiliate_application" && /^[0-9a-f-]{36}$/i.test(payload.submissionId ?? "")
+      && fields.every((key) => typeof payload[key] === "string" && payload[key].trim().length > 0)
+      && payload.firstName.length <= 80 && payload.surname.length <= 80
+      && /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(payload.email) && payload.email.length <= 254
+      && payload.partnerType.length <= 120 && (payload.whatsapp ?? "").length <= 32
+      && (payload.platform ?? "").length <= 500 && (payload.organisation ?? "").length <= 160
+      && payload.plan.length <= 2000 && payload.terms === true && payload.website === "";
+    if (!valid) return response({ ok: false, code: "invalid" }, 400, origin, requestId, "invalid");
+  } else if (!validateLeadPayload(payload).ok) return response({ ok: false, code: "invalid" }, 400, origin, requestId, "invalid");
   try {
     const result = await forwardLead(payload, env);
     const outcome = result.ok ? (result.duplicate || result.idempotent ? "duplicate" : "accepted") : "upstream_error";

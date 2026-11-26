@@ -18,7 +18,7 @@ test("the UYP partner page presents one simple KISS package for every partner ty
   assert.match(page.body, /£249\.25 commission/);
   assert.match(page.body, /No earnings are guaranteed/);
   assert.deepEqual(page.scripts, ["/assets/referral.mjs"]);
-  assert.deepEqual(page.styles, ["/assets/referral-page.css?v=20261112-kiss-partner-package"]);
+  assert.deepEqual(page.styles, ["/assets/referral-page.css?v=20261120-premium-application-form"]);
 });
 
 test("the package keeps one clear referral link builder and share message", () => {
@@ -32,20 +32,20 @@ test("the package keeps one clear referral link builder and share message", () =
   assert.match(page.body, /https:\/\/unleashyourpowerwithtariq\.com\/start-free\//);
 });
 
-test("the partner enquiry stays lightweight and supports all three partner types", () => {
+test("the partner enquiry stays lightweight and supports all three partner types", async () => {
   const page = referralPage(siteData);
   assert.match(page.body, /data-affiliate-application/);
   assert.match(page.body, /name="partnerType"/);
   assert.match(page.body, /value="Affiliate"/);
   assert.match(page.body, /value="Collaborator"/);
   assert.match(page.body, /value="Community or strategic partner"/);
-  assert.match(page.body, /SEND PARTNER ENQUIRY/);
+  assert.match(page.body, /SUBMIT APPLICATION/);
   assert.match(page.body, /Bespoke campaigns, paid advertising or custom marketing work are discussed separately/);
   const referralScript = await readFile(new URL("../assets/referral.mjs", import.meta.url), "utf8");
   assert.match(referralScript, /application\.checkValidity\(\)/);
-  assert.match(referralScript, /data-affiliate-email-fallback/);
-  assert.match(referralScript, /COPY APPLICATION DETAILS/);
-  assert.match(referralScript, /Your application has not been sent yet/);
+  assert.match(referralScript, /type: "affiliate_application"/);
+  assert.match(referralScript, /data-affiliate-endpoint/);
+  assert.doesNotMatch(referralScript, /mailto:/);
 
 });
 
@@ -89,4 +89,15 @@ test("the Master Key article PDF is generated, included in the static build and 
   } finally {
     await rm(outputRoot, { recursive: true, force: true });
   }
+});
+
+
+test("affiliate application uses direct submission and no email-draft workaround", async () => {
+  const page = await readFile(new URL("../referral/index.html", import.meta.url), "utf8");
+  const script = await readFile(new URL("../assets/referral.mjs", import.meta.url), "utf8");
+  assert.match(page, /data-affiliate-endpoint="https:\/\/unleash-your-power-leads\.toslondon9\.workers\.dev\/affiliate"/);
+  assert.match(page, /SUBMIT APPLICATION/);
+  assert.match(script, /type: "affiliate_application"/);
+  assert.match(script, /application has been received and saved/);
+  assert.doesNotMatch(script, /mailto:/);
 });
