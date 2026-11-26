@@ -410,3 +410,29 @@
     grid-template-columns: minmax(0, 1fr) !important;
   }
 }
+
+
+/* Keep the email fallback available without interrupting the normal mail hand-off. */
+.affiliateApplication__fallback {
+  padding: 0;
+  border: 0;
+  background: transparent;
+}
+.affiliateApplication__fallback > summary {
+  cursor: pointer;
+  color: #805b18;
+  font-size: .9rem;
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: .2em;
+}
+.affiliateApplication__fallbackContent {
+  display: grid;
+  gap: .85rem;
+  margin-top: .85rem;
+  padding: 1rem;
+  border: 1px solid var(--gold, #b99548);
+  border-radius: .9rem;
+  background: var(--cream, #f8f2e7);
+  overflow-wrap: anywhere;
+}
