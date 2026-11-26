@@ -155,7 +155,7 @@ function handleAffiliateApplication(request, properties) {
     const fields = [new Date(), request.submissionId, request.firstName, request.surname, request.email.toLowerCase(), request.partnerType, request.whatsapp, request.platform, request.organisation, request.plan, "Yes", "New"].map(sanitizeSpreadsheetValue);
     sheet.appendRow(fields);
     const subject = "New UYP affiliate application — " + request.firstName + " " + request.surname;
-    const body = ["A new affiliate / collaboration application has been received and saved.", "", "Name: " + request.firstName + " " + request.surname, "Email: " + request.email, "Partner type: " + request.partnerType, "WhatsApp: " + request.whatsapp, "Website / social / community: " + request.platform, "Organisation: " + request.organisation, "", "How they would like to collaborate:", request.plan, "", "Terms acknowledged: Yes", "Submission ID: " + request.submissionId].join("\\n");
+    const body = ["A new affiliate / collaboration application has been received and saved.", "", "Name: " + request.firstName + " " + request.surname, "Email: " + request.email, "Partner type: " + request.partnerType, "WhatsApp: " + request.whatsapp, "Website / social / community: " + request.platform, "Organisation: " + request.organisation, "", "How they would like to collaborate:", request.plan, "", "Terms acknowledged: Yes", "Submission ID: " + request.submissionId].join("\n");
     try {
       MailApp.sendEmail(properties.getProperty("LEAD_NOTIFICATION_EMAIL") || "tariq@unleashyourpowerwithtariq.com", subject, body);
     } catch (error) {
@@ -166,7 +166,7 @@ function handleAffiliateApplication(request, properties) {
   } catch (error) { return json({ ok: false, code: "unavailable" }); }
   finally { lock.releaseLock(); }
 }
-\nfunction doPost(e) {
+function doPost(e) {
   const properties = PropertiesService.getScriptProperties(); let request;
   try { request = JSON.parse(e.postData.contents); } catch (_) { return json({ ok: false, code: "invalid" }); }
   const secret = properties.getProperty("LEAD_CAPTURE_SHARED_SECRET");
