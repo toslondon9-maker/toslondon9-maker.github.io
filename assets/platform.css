@@ -10102,3 +10102,8 @@ html[data-theme="dark"] .analyticsConsent a { color: #F5F0E6; }
 .homePartnerLink a:focus-visible {
   color: var(--gold-bright);
 }
+
+
+/* Original Tariq & Yousaf show artwork at the top of the Podcasts page. */
+.podcastsShowBanner{width:min(1180px,calc(100% - 2rem));margin:clamp(1.25rem,3vw,2.5rem) auto 0;overflow:hidden;border:1px solid var(--gold);border-radius:1.25rem;background:#061729;box-shadow:0 18px 48px rgba(7,21,37,.16)}
+.podcastsShowBanner img{display:block;width:100%;height:auto;object-fit:contain}
