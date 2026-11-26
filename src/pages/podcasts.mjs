@@ -10,6 +10,7 @@ export function podcastsPage(data = siteData, language = "en") {
   const interviewUrl = "https://lnkd.in/p/eprSyrbV";
   const body = `
     <main id="main-content" class="podcastsPage">
+      <figure class="podcastsShowBanner"><img src="/images/integrated-success-formula-show.png" alt="The Integrated Success Formula Show — weekly podcasts with Tariq and Yousaf" width="1600" height="900" fetchpriority="high"></figure>
       <section class="podcastsHero">
         <div class="podcastsHero__copy">
           <p class="eyebrow" data-i18n="${key}.eyebrow">${escapeHtml(t(`${key}.eyebrow`, language))}</p>
