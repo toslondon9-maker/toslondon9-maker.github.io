@@ -90,3 +90,14 @@ test("the Master Key article PDF is generated, included in the static build and 
     await rm(outputRoot, { recursive: true, force: true });
   }
 });
+
+
+test("affiliate application uses direct submission and no email-draft workaround", async () => {
+  const page = await readFile(new URL("../referral/index.html", import.meta.url), "utf8");
+  const script = await readFile(new URL("../assets/referral.mjs", import.meta.url), "utf8");
+  assert.match(page, /data-affiliate-endpoint="https:\/\/unleash-your-power-leads\.toslondon9\.workers\.dev\/affiliate"/);
+  assert.match(page, /SUBMIT APPLICATION/);
+  assert.match(script, /type: "affiliate_application"/);
+  assert.match(script, /application has been received and saved/);
+  assert.doesNotMatch(script, /mailto:/);
+});
