@@ -82,12 +82,13 @@ function initReferral() {
     const mailto = "mailto:" + recipient + "?subject=" + encodeURIComponent(subjectText) + "&body=" + encodeURIComponent(bodyText);
     let fallback = application.querySelector("[data-affiliate-email-fallback]");
     if (!fallback) {
-      fallback = document.createElement("section");
+      fallback = document.createElement("details");
       fallback.dataset.affiliateEmailFallback = "";
       fallback.className = "affiliateApplication__fallback";
-      fallback.setAttribute("aria-live", "polite");
-      const heading = document.createElement("strong");
-      heading.textContent = "If your email app did not open";
+      const heading = document.createElement("summary");
+      heading.textContent = "If your email app did not open — show backup options";
+      const backupContent = document.createElement("div");
+      backupContent.className = "affiliateApplication__fallbackContent";
       const explanation = document.createElement("p");
       explanation.textContent = "Your application has not been sent yet. Copy the application details below, then email them to " + recipient + ".";
       const copyButton = document.createElement("button");
@@ -112,15 +113,15 @@ function initReferral() {
           copyButton.textContent = "SELECTED — COPY THE TEXT";
         }
       });
-      fallback.append(heading, explanation, copyButton, emailLink, details);
+      backupContent.append(explanation, copyButton, emailLink, details);
+      fallback.append(heading, backupContent);
       application.append(fallback);
     } else {
       const details = fallback.querySelector("textarea");
       if (details) details.value = bodyText;
     }
-    if (applicationStatus) applicationStatus.textContent = "Opening your email app. Your application is only received after you send the email. If nothing opens, use the copy option below.";
+    if (applicationStatus) applicationStatus.textContent = "Your email app should open with the application ready. Please review it and press Send. If it does not open, expand the backup options below.";
     window.location.href = mailto;
-    fallback.scrollIntoView?.({ behavior: "smooth", block: "nearest" });
   });
 }
 
