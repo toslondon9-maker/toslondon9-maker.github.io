@@ -10074,3 +10074,31 @@ html[data-theme="dark"] .analyticsConsent a { color: #F5F0E6; }
 @media (max-width: 640px) {
   .themeSwitch--mobile { width: 100%; }
 }
+
+
+/* Keep the homepage partner/referral link visually integrated with the dark brand sections. */
+.homePartnerLink {
+  box-sizing: border-box;
+  width: 100%;
+  padding: 1rem var(--space-gutter);
+  background: var(--night);
+  color: var(--cream);
+  text-align: center;
+}
+.homePartnerLink a {
+  display: inline-block;
+  max-width: 100%;
+  padding: 0.4rem 0.6rem;
+  color: var(--cream);
+  background: transparent;
+  font-size: 0.9rem;
+  line-height: 1.5;
+  text-decoration: underline;
+  text-decoration-color: var(--gold);
+  text-underline-offset: 0.25em;
+  overflow-wrap: anywhere;
+}
+.homePartnerLink a:hover,
+.homePartnerLink a:focus-visible {
+  color: var(--gold-bright);
+}
