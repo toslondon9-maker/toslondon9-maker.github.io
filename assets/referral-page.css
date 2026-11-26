@@ -347,3 +347,92 @@
   text-decoration: underline;
   text-underline-offset: 0.2em;
 }
+
+
+/* Referral application form: hard-stop mobile horizontal overflow. */
+.affiliateApplication,
+.affiliateApplication * {
+  box-sizing: border-box;
+}
+.affiliateApplication {
+  min-width: 0;
+  width: 100%;
+  max-width: 100%;
+}
+.affiliateApplication form,
+.affiliateApplication form > *,
+.affiliateApplication__grid,
+.affiliateApplication label {
+  min-width: 0 !important;
+  max-width: 100% !important;
+}
+.affiliateApplication__grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+.affiliateApplication form label {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  width: 100%;
+}
+.affiliateApplication form input:not([type="checkbox"]),
+.affiliateApplication form select,
+.affiliateApplication form textarea {
+  display: block;
+  width: 100% !important;
+  min-width: 0 !important;
+  max-width: 100% !important;
+  box-sizing: border-box !important;
+}
+.affiliateApplication form .affiliateConsent {
+  display: grid;
+  grid-template-columns: 1.25rem minmax(0, 1fr);
+  align-items: start;
+  gap: .7rem;
+}
+.affiliateApplication form .affiliateConsent input[type="checkbox"] {
+  width: 1.1rem;
+  min-width: 1.1rem;
+  max-width: 1.1rem;
+  margin-top: .3rem;
+}
+@media (max-width: 760px) {
+  .affiliateApplication {
+    padding: 1rem !important;
+    margin-inline: auto !important;
+  }
+  .affiliateApplication form {
+    width: 100% !important;
+    padding: 1rem !important;
+    gap: 1rem !important;
+  }
+  .affiliateApplication__grid {
+    grid-template-columns: minmax(0, 1fr) !important;
+  }
+}
+
+
+/* Keep the email fallback available without interrupting the normal mail hand-off. */
+.affiliateApplication__fallback {
+  padding: 0;
+  border: 0;
+  background: transparent;
+}
+.affiliateApplication__fallback > summary {
+  cursor: pointer;
+  color: #805b18;
+  font-size: .9rem;
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: .2em;
+}
+.affiliateApplication__fallbackContent {
+  display: grid;
+  gap: .85rem;
+  margin-top: .85rem;
+  padding: 1rem;
+  border: 1px solid var(--gold, #b99548);
+  border-radius: .9rem;
+  background: var(--cream, #f8f2e7);
+  overflow-wrap: anywhere;
+}
