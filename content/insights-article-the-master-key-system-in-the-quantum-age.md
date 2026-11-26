@@ -34,18 +34,18 @@ There is a useful philosophical question here. We often focus on what is visible
 
 ## 3. A real-world example: Quantinuum's trapped-ion quantum hardware
 
-To make the technology less abstract, consider **Quantinuum**, a company that develops quantum computers based on trapped-ion technology. Its systems use electrically charged atoms (ions) as qubits. The ions are held and controlled in an electromagnetic trap, with laser-based operations used to manipulate and measure their quantum states.
+To make the technology less abstract, consider **Quantinuum™ quantum hardware**, developed by a company that builds quantum computers based on trapped-ion technology. Its systems use electrically charged atoms (ions) as qubits. The ions are held and controlled in an electromagnetic trap, with laser-based operations used to manipulate and measure their quantum states.
 
-One example is **Quantinuum System Model H2**. Quantinuum describes H2 as a second-generation system with a racetrack architecture, 56 fully connected qubits, mid-circuit measurement, conditional logic and qubit reuse. These features are important engineering choices: they influence how quantum circuits can be arranged and executed. They are not evidence of a connection between quantum processors and human consciousness.
+One example is **Quantinuum™ System Model H2**. Quantinuum describes H2 as a second-generation system with a racetrack architecture, 56 fully connected qubits, mid-circuit measurement, conditional logic and qubit reuse. These features are important engineering choices: they influence how quantum circuits can be arranged and executed. They are not evidence of a connection between quantum processors and human consciousness.
 
-Quantinuum also documents its newer **Helios** system in its systems documentation. Hardware generations and specifications evolve, so readers should consult the company's current technical documentation for the latest configuration, benchmarks and access options rather than treating any single specification as permanent.
+The company also documents its newer **Helios** system in its systems documentation. Hardware generations and specifications evolve, so readers should consult the company's current technical documentation for the latest configuration, benchmarks and access options rather than treating any single specification as permanent.
 
 Explore the primary sources:
 - [Quantinuum quantum systems](https://www.quantinuum.com/products-solutions/quantinuum-systems) — the company's overview of its hardware portfolio.
 - [System Model H2](https://www.quantinuum.com/products-solutions/quantinuum-systems/system-model-h2) — official H2 product information and published capabilities.
 - [Quantinuum Systems documentation](https://docs.quantinuum.com/systems/) — technical guides for Helios and System Model H2.
 
-This is a reference to a publicly documented commercial technology example. **Unleash Your Power is independent of Quantinuum and is not affiliated with, sponsored by or endorsed by the company.** The comparison in this article is philosophical; it does not imply that Quantinuum's hardware validates Haanel's metaphysical ideas.
+This is a reference to a publicly documented commercial technology example. **Unleash Your Power is independent of Quantinuum and is not affiliated with, sponsored by or endorsed by the company.** Quantinuum is a trademark name of Quantinuum LLC (or its affiliates) registered in France, Germany, Israel, Japan, Mauritius, Mexico, Russia, United Arab Emirates and Taiwan and unregistered elsewhere. The comparison in this article is philosophical; it does not imply that Quantinuum's hardware validates Haanel's metaphysical ideas.
 
 ## 4. Haanel's starting point: the world within and the world without
 
