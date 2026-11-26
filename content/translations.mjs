@@ -1978,6 +1978,16 @@ const translations = deepFreeze({
   "insights.preview.masterKeyDeepDive.pdfAction": { en: "Download PDF", es: "Descargar PDF" },
   "insights.preview.masterKeyDeepDive.readingTime": { en: "22-minute read", es: "22 minutos de lectura" },
   "insights.publicationDateMasterKeyDeepDive": { en: "12 November 2026", es: "12 de noviembre de 2026" },
+
+  "insights.quantumAge.metaTitle": { en: "The Master Key System in the Quantum Age | Unleash Your Power", es: "El Master Key System en la era cuántica | Unleash Your Power" },
+  "insights.quantumAge.metaDescription": { en: "Quantum computing is moving from research into real-world applications. Explore what quantum science can—and cannot—tell us about Haanel's Master Key System, thought and human potential.", es: "La computación cuántica está pasando de la investigación a las aplicaciones reales. Descubre qué puede —y qué no puede— decirnos la ciencia cuántica sobre Haanel, el pensamiento y el potencial humano." },
+  "insights.quantumAge.heading": { en: "The Master Key System in the Quantum Age", es: "El Master Key System en la era cuántica" },
+  "insights.quantumAge.readingTime": { en: "11-minute read", es: "11 minutos de lectura" },
+  "insights.preview.quantumAge.category": { en: "SCIENCE, PHILOSOPHY & THE MIND", es: "CIENCIA, FILOSOFÍA Y LA MENTE" },
+  "insights.preview.quantumAge.title": { en: "The Master Key System in the Quantum Age", es: "El Master Key System en la era cuántica" },
+  "insights.preview.quantumAge.body": { en: "A careful exploration of quantum hardware, software and the philosophical parallels with Haanel—without confusing scientific evidence with metaphor.", es: "Una exploración rigurosa del hardware y software cuánticos y sus paralelismos filosóficos con Haanel, sin confundir la evidencia científica con la metáfora." },
+  "insights.preview.quantumAge.action": { en: "READ THE ARTICLE", es: "LEER EL ARTÍCULO" },
+  "insights.publicationDateQuantumAge": { en: "26 November 2026", es: "26 de noviembre de 2026" },
 });
 
 const warnedKeys = new Set();
