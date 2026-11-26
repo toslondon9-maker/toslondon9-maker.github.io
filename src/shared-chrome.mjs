@@ -20,6 +20,7 @@ const footerNavigationItems = Object.freeze([
   { route: siteData.routes.liveCoaching, key: "nav.liveCoaching", className: "studentUtilityLink" },
   { route: siteData.routes.refundPolicy, key: "footer.refundPolicy" },
   { route: siteData.routes.innerCircleEvent, key: "nav.innerCircleEvent", className: "navInnerCircle" },
+  { route: siteData.routes.podcasts, key: "nav.podcasts" },
 ]);
 
 function escapeHtml(value) {
