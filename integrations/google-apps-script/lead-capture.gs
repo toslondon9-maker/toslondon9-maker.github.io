@@ -127,11 +127,51 @@ function sendDueSequenceEmails(now) {
     });
   } finally { lock.releaseLock(); }
 }
-function doPost(e) {
+
+const AFFILIATE_COLUMNS = ["Received at", "Submission ID", "First name", "Surname", "Email", "Partner type", "WhatsApp", "Website / social / community", "Organisation", "Promotion plan", "Terms acknowledged", "Status"];
+function validAffiliateApplication(request) {
+  const value = function(key) { return text(request[key]); };
+  return request.type === "affiliate_application" && /^[0-9a-f-]{36}$/i.test(value("submissionId"))
+    && value("firstName").length > 0 && value("firstName").length <= 80
+    && value("surname").length > 0 && value("surname").length <= 80
+    && LEAD_EMAIL.test(value("email")) && value("email").length <= 254
+    && value("partnerType").length > 0 && value("partnerType").length <= 120
+    && value("whatsapp").length <= 32 && value("platform").length <= 500
+    && value("organisation").length <= 160 && value("plan").length > 0
+    && value("plan").length <= 2000 && request.terms === true && value("website") === "";
+}
+function handleAffiliateApplication(request, properties) {
+  if (!validAffiliateApplication(request)) return json({ ok: false, code: "invalid" });
+  const lock = LockService.getScriptLock();
+  if (!lock.tryLock(5000)) return json({ ok: false, code: "unavailable" });
+  try {
+    const book = SpreadsheetApp.openById(properties.getProperty("LEAD_SHEET_ID"));
+    let sheet = book.getSheetByName("Affiliate Applications");
+    if (!sheet) sheet = book.insertSheet("Affiliate Applications");
+    if (sheet.getLastRow() === 0) sheet.appendRow(AFFILIATE_COLUMNS);
+    const values = sheet.getDataRange().getValues();
+    const prior = values.slice(1).find(function(row) { return row[1] === request.submissionId; });
+    if (prior) return json({ ok: true, stored: true, notification: "sent", duplicate: true });
+    const fields = [new Date(), request.submissionId, request.firstName, request.surname, request.email.toLowerCase(), request.partnerType, request.whatsapp, request.platform, request.organisation, request.plan, "Yes", "New"].map(sanitizeSpreadsheetValue);
+    sheet.appendRow(fields);
+    const subject = "New UYP affiliate application — " + request.firstName + " " + request.surname;
+    const body = ["A new affiliate / collaboration application has been received and saved.", "", "Name: " + request.firstName + " " + request.surname, "Email: " + request.email, "Partner type: " + request.partnerType, "WhatsApp: " + request.whatsapp, "Website / social / community: " + request.platform, "Organisation: " + request.organisation, "", "How they would like to collaborate:", request.plan, "", "Terms acknowledged: Yes", "Submission ID: " + request.submissionId].join("\\n");
+    try {
+      MailApp.sendEmail(properties.getProperty("LEAD_NOTIFICATION_EMAIL") || "tariq@unleashyourpowerwithtariq.com", subject, body);
+    } catch (error) {
+      sheet.getRange(sheet.getLastRow(), 12).setValue("Saved — notification failed");
+      return json({ ok: true, stored: true, notification: "pending" });
+    }
+    return json({ ok: true, stored: true, notification: "sent" });
+  } catch (error) { return json({ ok: false, code: "unavailable" }); }
+  finally { lock.releaseLock(); }
+}
+\nfunction doPost(e) {
   const properties = PropertiesService.getScriptProperties(); let request;
   try { request = JSON.parse(e.postData.contents); } catch (_) { return json({ ok: false, code: "invalid" }); }
   const secret = properties.getProperty("LEAD_CAPTURE_SHARED_SECRET");
   if (!secret || request.gatewaySecret !== secret) return json({ ok: false, code: "unauthorized" });
+  if (request.type === "affiliate_application") return handleAffiliateApplication(request, properties);
   const lead = validLead(request, Date.now()); if (!lead) return json({ ok: false, code: "invalid" });
   const lock = LockService.getScriptLock(); if (!lock.tryLock(5000)) return json({ ok: false, code: "unavailable" });
   try {
