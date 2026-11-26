@@ -32,7 +32,22 @@ Neither works in isolation. Hardware creates the environment in which quantum op
 
 There is a useful philosophical question here. We often focus on what is visible—the machine, the screen, the measurable output—while overlooking the principles, structures and information that make the system work. Haanel repeatedly directs the student's attention towards the relationship between the inner and outer worlds. That is a point of reflection, not a claim that the human mind operates like a quantum processor.
 
-## 3. Haanel's starting point: the world within and the world without
+## 3. A real-world example: Quantinuum's trapped-ion quantum hardware
+
+To make the technology less abstract, consider **Quantinuum**, a company that develops quantum computers based on trapped-ion technology. Its systems use electrically charged atoms (ions) as qubits. The ions are held and controlled in an electromagnetic trap, with laser-based operations used to manipulate and measure their quantum states.
+
+One example is **Quantinuum System Model H2**. Quantinuum describes H2 as a second-generation system with a racetrack architecture, 56 fully connected qubits, mid-circuit measurement, conditional logic and qubit reuse. These features are important engineering choices: they influence how quantum circuits can be arranged and executed. They are not evidence of a connection between quantum processors and human consciousness.
+
+Quantinuum also documents its newer **Helios** system in its systems documentation. Hardware generations and specifications evolve, so readers should consult the company's current technical documentation for the latest configuration, benchmarks and access options rather than treating any single specification as permanent.
+
+Explore the primary sources:
+- [Quantinuum quantum systems](https://www.quantinuum.com/products-solutions/quantinuum-systems) — the company's overview of its hardware portfolio.
+- [System Model H2](https://www.quantinuum.com/products-solutions/quantinuum-systems/system-model-h2) — official H2 product information and published capabilities.
+- [Quantinuum Systems documentation](https://docs.quantinuum.com/systems/) — technical guides for Helios and System Model H2.
+
+This is a reference to a publicly documented commercial technology example. **Unleash Your Power is independent of Quantinuum and is not affiliated with, sponsored by or endorsed by the company.** The comparison in this article is philosophical; it does not imply that Quantinuum's hardware validates Haanel's metaphysical ideas.
+
+## 4. Haanel's starting point: the world within and the world without
 
 In *The Master Key System*, Haanel presents thought as central to how people understand themselves and approach their circumstances. Across the lessons, he returns to concentration, stillness, imagination, mental discipline and the deliberate formation of ideals.
 
@@ -44,7 +59,7 @@ Yet the two subjects can still prompt a worthwhile question: **how much of our e
 
 That is a question we can explore through psychology, philosophy and daily practice without needing to turn it into a claim about quantum physics.
 
-## 4. Possibility: a careful comparison with superposition
+## 5. Possibility: a careful comparison with superposition
 
 One of the most talked-about ideas in quantum mechanics is superposition. In simple terms, a quantum system can be described as a combination of possible states until an interaction or measurement produces a particular recorded outcome.
 
@@ -56,7 +71,7 @@ The philosophical comparison is more modest. Haanel encourages students to consi
 
 The value of the comparison lies in the question it raises: do we allow our current assumptions to define the limits of what we attempt, or do we make room to consider and work towards new possibilities?
 
-## 5. The observer effect—and the myth that consciousness controls reality
+## 6. The observer effect—and the myth that consciousness controls reality
 
 The word *observer* causes considerable confusion in popular discussions of quantum physics.
 
@@ -66,7 +81,7 @@ This distinction matters for a responsible reading of the Master Key System. Haa
 
 A useful personal question remains: when you become more aware of your thoughts and reactions, can you make different choices? In everyday life, the answer can be yes—and we can examine that through behaviour, reflection and experience.
 
-## 6. Concentration, coherence and the discipline of attention
+## 7. Concentration, coherence and the discipline of attention
 
 Quantum coherence is a technical term describing the preservation of specific relationships between quantum states. It is not a synonym for human focus, emotional balance or positive thinking.
 
@@ -76,7 +91,7 @@ These are not the same processes. But both remind us that meaningful work often 
 
 For a person, that might mean setting aside time for meditation, removing distractions, choosing one clear objective and returning attention to it whenever it wanders. Such practices can support concentration and self-awareness. They do not make the brain a quantum computer; they help us become more deliberate in how we use our attention.
 
-## 7. What this means for the future of human development
+## 8. What this means for the future of human development
 
 As quantum hardware and software mature, they may contribute to advances in areas such as materials research, chemistry, optimisation and simulation. Their practical value will depend on solving difficult engineering problems and identifying tasks where quantum methods offer a genuine advantage.
 
@@ -86,7 +101,7 @@ This is where the Master Key System remains relevant as a programme of personal 
 
 The future may be increasingly computational. The responsibility to think clearly, act ethically and remain aware of our own habits will remain deeply human.
 
-## 8. A practical exercise: move from possibility to purposeful action
+## 9. A practical exercise: move from possibility to purposeful action
 
 Try this simple exercise, inspired by the themes of concentration and visualisation in the Master Key System:
 
@@ -99,7 +114,7 @@ Try this simple exercise, inspired by the themes of concentration and visualisat
 
 The exercise does not rely on quantum mechanics. It applies a simple principle of personal development: a possibility becomes more meaningful when we give it attention and follow it with deliberate action.
 
-## 9. Keeping science, philosophy and personal experience in their proper places
+## 10. Keeping science, philosophy and personal experience in their proper places
 
 The connection between the Master Key System and quantum technology is fascinating precisely because it invites questions. But the conversation is strongest when we respect the differences between the subjects.
 
