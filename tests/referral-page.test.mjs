@@ -32,20 +32,20 @@ test("the package keeps one clear referral link builder and share message", () =
   assert.match(page.body, /https:\/\/unleashyourpowerwithtariq\.com\/start-free\//);
 });
 
-test("the partner enquiry stays lightweight and supports all three partner types", () => {
+test("the partner enquiry stays lightweight and supports all three partner types", async () => {
   const page = referralPage(siteData);
   assert.match(page.body, /data-affiliate-application/);
   assert.match(page.body, /name="partnerType"/);
   assert.match(page.body, /value="Affiliate"/);
   assert.match(page.body, /value="Collaborator"/);
   assert.match(page.body, /value="Community or strategic partner"/);
-  assert.match(page.body, /SEND PARTNER ENQUIRY/);
+  assert.match(page.body, /SUBMIT APPLICATION/);
   assert.match(page.body, /Bespoke campaigns, paid advertising or custom marketing work are discussed separately/);
   const referralScript = await readFile(new URL("../assets/referral.mjs", import.meta.url), "utf8");
   assert.match(referralScript, /application\.checkValidity\(\)/);
-  assert.match(referralScript, /data-affiliate-email-fallback/);
-  assert.match(referralScript, /COPY APPLICATION DETAILS/);
-  assert.match(referralScript, /Your application has not been sent yet/);
+  assert.match(referralScript, /type: "affiliate_application"/);
+  assert.match(referralScript, /data-affiliate-endpoint/);
+  assert.doesNotMatch(referralScript, /mailto:/);
 
 });
 
