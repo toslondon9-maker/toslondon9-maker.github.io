@@ -4,7 +4,7 @@ import { captureAffiliateAttribution, getStoredAffiliateCode, sanitiseAffiliateC
 
 function storage(initial = {}) {
   const values = new Map(Object.entries(initial));
-  return { getItem: (key) => values.get(key) ?? null, setItem: (key, value) => values.set(key, value), values };
+  return { getItem: (key) => values.get(key) ?? null, setItem: (key, value) => values.set(key, value), removeItem: (key) => values.delete(key), values };
 }
 
 test("affiliate codes are sanitised and limited to safe characters", () => {
@@ -13,12 +13,33 @@ test("affiliate codes are sanitised and limited to safe characters", () => {
   assert.equal(sanitiseAffiliateCode("!!!"), "");
 });
 
-test("first-touch attribution persists for 60 days without overwrite", () => {
+test("first-touch attribution persists indefinitely and cannot be overwritten", () => {
   const store = storage();
-  const first = captureAffiliateAttribution({ search: "?ref=englishbookshop", pathname: "/" }, store, 1_000);
-  assert.equal(first.affiliate_code, "englishbookshop");
-  const later = captureAffiliateAttribution({ search: "?ref=second", pathname: "/coaching/" }, store, 2_000);
-  assert.equal(later.affiliate_code, "englishbookshop");
-  assert.equal(getStoredAffiliateCode(store, 2_000), "englishbookshop");
-  assert.equal(captureAffiliateAttribution({ search: "", pathname: "/start-free/" }, store, 60 * 24 * 60 * 60 * 1_000 + 2_000), null);
+  const first = captureAffiliateAttribution({ search: "?ref=tariq", pathname: "/start-free/" }, store, 1_000);
+  assert.equal(first.affiliate_code, "tariq");
+
+  const twoYearsLater = 1_000 + (2 * 365 * 24 * 60 * 60 * 1000);
+  const later = captureAffiliateAttribution({ search: "?ref=second", pathname: "/coaching/" }, store, twoYearsLater);
+  assert.equal(later.affiliate_code, "tariq");
+  assert.equal(getStoredAffiliateCode(store), "tariq");
+});
+
+test("a later visit without a ref parameter does not erase stored attribution", () => {
+  const store = storage();
+  captureAffiliateAttribution({ search: "?ref=tariq", pathname: "/start-free/" }, store, 1_000);
+  const later = captureAffiliateAttribution({ search: "", pathname: "/start-free/" }, store, 9_000_000_000);
+  assert.equal(later.affiliate_code, "tariq");
+  assert.equal(getStoredAffiliateCode(store), "tariq");
+});
+
+test("existing legacy 60-day records remain valid after the retention policy change", () => {
+  const store = storage({
+    "uyp-affiliate-attribution": JSON.stringify({
+      affiliate_code: "tariq",
+      affiliate_first_seen: 1_000,
+      affiliate_last_seen: 1_000,
+      landing_page: "/start-free/"
+    })
+  });
+  assert.equal(getStoredAffiliateCode(store), "tariq");
 });
