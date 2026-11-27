@@ -166,3 +166,27 @@ test("Worker accepts CORS preflight from each production origin", async () => {
     assert.equal(response.headers.get("Access-Control-Allow-Origin"), allowed);
   }
 });
+
+
+test("affiliate application endpoint validates and forwards approved-origin applications", async () => {
+  const originalFetch = globalThis.fetch;
+  let forwarded = null;
+  globalThis.fetch = async (_url, init) => {
+    forwarded = JSON.parse(init.body);
+    return new Response(JSON.stringify({ ok: true, stored: true, notification: "sent" }), { headers: { "content-type": "application/json" } });
+  };
+  const application = {
+    type: "affiliate_application", submissionId: "9d5e99a1-8280-4e41-89ac-4e2e051569d2",
+    firstName: "Ada", surname: "Lovelace", email: "ada@example.test", partnerType: "Affiliate",
+    whatsapp: "+34611223345", platform: "https://example.test", organisation: "Example",
+    plan: "I will share with my audience.", terms: true, website: ""
+  };
+  try {
+    const response = await app.fetch(request("/affiliate", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify(application) }), env);
+    assert.equal(response.status, 200);
+    assert.deepEqual(await response.json(), { ok: true, stored: true, notification: "sent" });
+    assert.equal(forwarded.type, "affiliate_application");
+    const invalid = await app.fetch(request("/affiliate", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ ...application, terms: false }) }), env);
+    assert.equal(invalid.status, 400);
+  } finally { globalThis.fetch = originalFetch; }
+});
