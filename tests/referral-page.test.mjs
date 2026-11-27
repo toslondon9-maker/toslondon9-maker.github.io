@@ -32,7 +32,7 @@ test("the package keeps one clear referral link builder and share message", () =
   assert.match(page.body, /https:\/\/unleashyourpowerwithtariq\.com\/start-free\//);
 });
 
-test("the partner enquiry stays lightweight and supports all three partner types", () => {
+test("the partner enquiry stays lightweight and supports all three partner types", async () => {
   const page = referralPage(siteData);
   assert.match(page.body, /data-affiliate-application/);
   assert.match(page.body, /name="partnerType"/);
