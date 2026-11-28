@@ -90,3 +90,13 @@ test("the Master Key article PDF is generated, included in the static build and 
     await rm(outputRoot, { recursive: true, force: true });
   }
 });
+
+
+test("affiliate application confirmation has a clear success state and hides the pre-submit note", async () => {
+  const script = await readFile(new URL("../assets/referral.mjs", import.meta.url), "utf8");
+  assert.match(script, /APPLICATION RECEIVED ✓/);
+  assert.match(script, /note\.hidden = true/);
+  assert.match(script, /classList\.add\("is-submitted"\)/);
+  assert.match(script, /A confirmation email has been sent to you, and Tariq has been notified/);
+  assert.match(script, /Email notification is pending; Tariq will follow up/);
+});
