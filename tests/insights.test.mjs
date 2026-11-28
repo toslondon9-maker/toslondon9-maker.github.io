@@ -12,6 +12,8 @@ import { insightsFoundationDevelopmentPage, insightsFoundationFirstStepPage, ins
 import { insightsMasterKeyDeepDivePage, insightsHowToStudyPage, insightsEnergyAttentionPage, insightsLifeRebuiltPage, insightsFoundationRestartPage, insightsFamiliarPage } from "../src/pages/insights-source-article.mjs";
 import { siteData } from "../content/site-data.mjs";
 import { articleReadingMinutes, insightsArticles, renderInsightCard } from "../src/insights.mjs";
+import { seoGuideDefinitions, seoGuidePage } from "../src/pages/insights-seo-articles.mjs";
+
 
 test("Master Key System deep-dive article is indexed with translated page metadata and Article structured data", () => {
   const english = insightsMasterKeyDeepDivePage(undefined, "en");
@@ -335,4 +337,21 @@ test("the Does Any of This Feel Familiar article is registered with a branded do
   assert.match(article.body, /href="\/downloads\/does-any-of-this-feel-familiar\.pdf" download/);
   assert.match(article.body, /href="\/start-free\/"/);
   assert.match(article.body, /not therapy, mental-health treatment or a promise of specific results/i);
+});
+
+
+test("ten new SEO guides are generated as indexable routes with metadata, internal links and hub discovery", () => {
+  assert.equal(seoGuideDefinitions.length, 10);
+  const hub = insightsIndexPage().body;
+  for (const guide of seoGuideDefinitions) {
+    const page = seoGuidePage(siteData, guide.id);
+    assert.equal(page.route, siteData.routes[guide.routeKey]);
+    assert.equal(page.title, guide.metaTitle);
+    assert.equal(page.description, guide.description);
+    assert.equal(page.structuredData[0]["@type"], "Article");
+    assert.equal(page.structuredData[0].keywords, guide.keyword);
+    assert.match(page.body, /href="\\/start-free\\/"/);
+    assert.match(page.body, /href="\\/foundation\\/"/);
+    assert.match(hub, new RegExp(guide.slug));
+  }
 });
