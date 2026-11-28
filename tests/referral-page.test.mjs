@@ -18,7 +18,7 @@ test("the UYP partner page presents one simple KISS package for every partner ty
   assert.match(page.body, /£249\.25 commission/);
   assert.match(page.body, /No earnings are guaranteed/);
   assert.deepEqual(page.scripts, ["/assets/referral.mjs"]);
-  assert.deepEqual(page.styles, ["/assets/referral-page.css?v=20261120-premium-application-form"]);
+  assert.deepEqual(page.styles, ["/assets/referral-page.css?v=20261128-affiliate-link-earnings"]);
 });
 
 test("the package keeps one clear referral link builder and share message", () => {
@@ -37,7 +37,9 @@ test("the partner enquiry stays lightweight and supports all three partner types
   assert.match(page.body, /data-affiliate-application/);
   assert.match(page.body, /name="partnerType"/);
   assert.match(page.body, /Applications are reviewed before any partner code or commission eligibility is issued/);
-  assert.match(page.body, /class="affiliateLinkBuilder" hidden/);
+  assert.match(page.body, /Your approved UYP partner code/);
+  assert.match(page.body, /Only use the code issued to you by UYP/);
+  assert.match(page.body, /CREATE MY LINK/);
   assert.match(page.body, /value="Affiliate"/);
   assert.match(page.body, /value="Collaborator"/);
   assert.match(page.body, /value="Community or strategic partner"/);
@@ -99,4 +101,17 @@ test("affiliate application confirmation has a clear success state and hides the
   assert.match(script, /classList\.add\("is-submitted"\)/);
   assert.match(script, /A confirmation email has been sent to you, and Tariq has been notified/);
   assert.match(script, /Email notification is pending; Tariq will follow up/);
+});
+
+
+test("affiliate page explains the approved-code process and shows clear commission scenarios", () => {
+  const page = referralPage(siteData);
+  assert.match(page.body, /Receive your personal code by email or WhatsApp/);
+  assert.match(page.body, /Enter the exact code/);
+  assert.match(page.body, /£24\.25/);
+  assert.match(page.body, /£121\.25/);
+  assert.match(page.body, /£249\.25/);
+  assert.match(page.body, /£498\.50/);
+  assert.match(page.body, /£2,492\.50/);
+  assert.match(page.body, /Illustrations only/);
 });
