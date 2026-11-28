@@ -436,3 +436,27 @@
   background: var(--cream, #f8f2e7);
   overflow-wrap: anywhere;
 }
+
+
+/* Clear, accessible state after an affiliate application has been saved. */
+.referralPage[data-partner-page] .affiliateApplication form [data-affiliate-application-status].is-success {
+  padding: 1rem 1.1rem;
+  border: 1px solid rgba(39, 112, 75, .28);
+  border-radius: .75rem;
+  background: #edf6ef;
+  color: #205b3b;
+  font-size: .98rem;
+  font-weight: 650;
+  line-height: 1.55;
+}
+.referralPage[data-partner-page] .affiliateApplication form button:disabled {
+  cursor: default;
+  opacity: .88;
+  transform: none;
+}
+.referralPage[data-partner-page] .affiliateApplication form .affiliateApplication__success {
+  margin: 0;
+  color: #526274;
+  font-size: .82rem;
+  overflow-wrap: anywhere;
+}
