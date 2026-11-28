@@ -14,8 +14,8 @@ test("the UYP partner page presents one simple KISS package for every partner ty
   assert.match(page.body, /Collaborators/);
   assert.match(page.body, /Community &amp; strategic partners/);
   assert.match(page.body, /25% commission on eligible referred sales/);
-  assert.match(page.body, /£997 sale/);
-  assert.match(page.body, /£249\.25 commission/);
+  assert.match(page.body, /COMPLETE JOURNEY · £997/);
+  assert.match(page.body, /£249\.25/);
   assert.match(page.body, /No earnings are guaranteed/);
   assert.deepEqual(page.scripts, ["/assets/referral.mjs"]);
   assert.deepEqual(page.styles, ["/assets/referral-page.css?v=20261128-affiliate-link-earnings"]);
