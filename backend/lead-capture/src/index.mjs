@@ -1,6 +1,7 @@
 import { MAX_LEAD_REQUEST_BYTES, validateLeadPayload } from "../../../assets/lead-capture-contract.mjs";
 import { allowedOrigin, corsHeaders } from "./cors.mjs";
 import { forwardLead } from "./upstream.mjs";
+import { handlePayPalWebhook } from "./paypal-webhook.mjs";
 
 function newRequestId() {
   return crypto.randomUUID();
@@ -37,6 +38,7 @@ export async function readBodyLimited(request, maximum = MAX_LEAD_REQUEST_BYTES)
 }
 const app = { async fetch(request, env) {
   const pathname = new URL(request.url).pathname;
+  if (pathname === "/paypal/webhook") return handlePayPalWebhook(request, env);
   const isLeadPost = request.method === "POST" && pathname === "/lead";
   const isAffiliatePost = request.method === "POST" && pathname === "/affiliate";
   const isTrackedPost = isLeadPost || isAffiliatePost;
