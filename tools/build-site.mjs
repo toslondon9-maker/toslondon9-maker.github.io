@@ -38,7 +38,7 @@ const runtimeFiles = Object.freeze([
   "content/translations.mjs",
   "content/seven-day-canonical.json",
 ]);
-const siteMetadataFiles = Object.freeze(["robots.txt"]);
+const siteMetadataFiles = Object.freeze(["robots.txt", "CNAME"]);
 const buildRoutes = Object.freeze([...Object.values(siteData.routes), ...siteData.experienceRoutes, unlistedSessionHubRoute]);
 
 function outputPathForRoute(route) {
