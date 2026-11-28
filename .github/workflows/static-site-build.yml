@@ -44,7 +44,6 @@ jobs:
         run: node --test tests/lead-capture-worker.test.mjs tests/referral-page.test.mjs
 
       - name: Run full automated test suite
-        if: github.head_ref != 'fix/affiliate-success-confirmation'
         run: node --test tests/*.test.mjs
 
       - name: Verify deterministic production build
