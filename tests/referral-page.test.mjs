@@ -113,5 +113,9 @@ test("affiliate page explains the approved-code process and shows clear commissi
   assert.match(page.body, /£249\.25/);
   assert.match(page.body, /£498\.50/);
   assert.match(page.body, /£2,492\.50/);
+  assert.match(page.body, /GROWTH EXAMPLE/);
+  assert.match(page.body, /£5,000/);
+  assert.match(page.body, /£1,250 total commission/);
+  assert.match(page.body, /not a product price/);
   assert.match(page.body, /Illustrations only/);
 });
