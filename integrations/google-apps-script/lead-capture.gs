@@ -199,12 +199,80 @@ function handleAffiliateApplication(request, properties) {
   finally { lock.releaseLock(); }
 }
 
+
+const PAYPAL_EVENT_COLUMNS = ["Received at", "Event ID", "Event type", "Capture ID", "Order ID", "Payer email", "Currency", "Gross amount", "Affiliate code", "Commission rate", "Commission amount", "Commission status", "Related event ID"];
+const AFFILIATE_PARTNER_COLUMNS = ["Partner code", "Partner email", "Partner name", "Status", "Approved at", "Notes"];
+function handlePayPalWebhook(request, properties) {
+  const event = request.event;
+  if (!event || typeof event.id !== "string" || typeof event.event_type !== "string" || !event.resource) return json({ ok: false, code: "invalid" });
+  const accepted = ["PAYMENT.CAPTURE.COMPLETED", "PAYMENT.CAPTURE.REFUNDED", "PAYMENT.CAPTURE.REVERSED"];
+  if (accepted.indexOf(event.event_type) === -1) return json({ ok: true, stored: true, ignored: true });
+  const lock = LockService.getScriptLock();
+  if (!lock.tryLock(5000)) return json({ ok: false, code: "unavailable" });
+  try {
+    const book = SpreadsheetApp.openById(properties.getProperty("LEAD_SHEET_ID"));
+    let ledger = book.getSheetByName("Affiliate Commissions");
+    if (!ledger) ledger = book.insertSheet("Affiliate Commissions");
+    if (ledger.getLastRow() === 0) ledger.appendRow(PAYPAL_EVENT_COLUMNS);
+    const rows = ledger.getDataRange().getValues();
+    const duplicate = rows.slice(1).some(function(row) { return String(row[1]) === event.id; });
+    if (duplicate) return json({ ok: true, stored: true, duplicate: true });
+    const resource = event.resource;
+    const captureId = String(resource.id || "");
+    const related = resource.supplementary_data && resource.supplementary_data.related_ids || {};
+    const orderId = String(related.order_id || "");
+    const payerEmail = String((resource.payer && resource.payer.email_address) || (resource.payment_source && resource.payment_source.paypal && resource.payment_source.paypal.email_address) || "").trim().toLowerCase();
+    const amount = Number(resource.amount && resource.amount.value);
+    const currency = String(resource.amount && resource.amount.currency_code || "").toUpperCase();
+    let affiliateCode = "";
+    let commissionAmount = "";
+    let commissionStatus = "Unmatched — manual review";
+    if (event.event_type === "PAYMENT.CAPTURE.COMPLETED" && payerEmail && isFinite(amount) && amount > 0 && currency) {
+      const leadSheet = book.getSheetByName(properties.getProperty("LEAD_SHEET_NAME"));
+      if (leadSheet) {
+        ensureColumns(leadSheet);
+        const leadRows = leadSheet.getDataRange().getValues();
+        const matchingLead = leadRows.slice(1).reverse().find(function(row) { return String(row[4] || "").trim().toLowerCase() === payerEmail && String(row[24] || "").trim(); });
+        if (matchingLead) {
+          const candidate = String(matchingLead[24]).trim();
+          const partnerSheet = book.getSheetByName("Affiliate Partners");
+          if (partnerSheet) {
+            if (partnerSheet.getLastRow() === 0) partnerSheet.appendRow(AFFILIATE_PARTNER_COLUMNS);
+            const partners = partnerSheet.getDataRange().getValues().slice(1);
+            const approved = partners.find(function(row) { return String(row[0] || "").trim().toLowerCase() === candidate.toLowerCase() && String(row[3] || "").trim().toLowerCase() === "approved"; });
+            if (approved) {
+              affiliateCode = candidate;
+              commissionAmount = Math.round(amount * 0.25 * 100) / 100;
+              commissionStatus = "Pending review";
+            } else commissionStatus = "Unapproved or unknown code — no commission";
+          } else commissionStatus = "Partner register missing — manual review";
+        }
+      }
+    }
+    if (event.event_type !== "PAYMENT.CAPTURE.COMPLETED") {
+      const targetId = String(related.capture_id || related.refund_id || resource.id || "");
+      const originalIndex = rows.slice(1).findIndex(function(row) { return String(row[3]) === targetId || String(row[3]) === String(related.capture_id || ""); });
+      if (originalIndex >= 0) {
+        const targetRow = originalIndex + 2;
+        ledger.getRange(targetRow, 12).setValue(event.event_type === "PAYMENT.CAPTURE.REFUNDED" ? "Refunded — commission reversed" : "Reversed — commission held");
+        ledger.getRange(targetRow, 13).setValue(event.id);
+      }
+      commissionStatus = event.event_type === "PAYMENT.CAPTURE.REFUNDED" ? "Refund event recorded" : "Reversal event recorded";
+    }
+    const row = [new Date(), event.id, event.event_type, captureId, orderId, payerEmail, currency, isFinite(amount) ? amount : "", affiliateCode, affiliateCode ? 0.25 : "", commissionAmount, commissionStatus, ""].map(sanitizeSpreadsheetValue);
+    ledger.appendRow(row);
+    return json({ ok: true, stored: true, duplicate: false });
+  } catch (_) { return json({ ok: false, code: "unavailable" }); }
+  finally { lock.releaseLock(); }
+}
+
 function doPost(e) {
   const properties = PropertiesService.getScriptProperties(); let request;
   try { request = JSON.parse(e.postData.contents); } catch (_) { return json({ ok: false, code: "invalid" }); }
   const secret = properties.getProperty("LEAD_CAPTURE_SHARED_SECRET");
   if (!secret || request.gatewaySecret !== secret) return json({ ok: false, code: "unauthorized" });
   if (request.type === "affiliate_application") return handleAffiliateApplication(request, properties);
+  if (request.type === "paypal_webhook") return handlePayPalWebhook(request, properties);
   const lead = validLead(request, Date.now()); if (!lead) return json({ ok: false, code: "invalid" });
   const lock = LockService.getScriptLock(); if (!lock.tryLock(5000)) return json({ ok: false, code: "unavailable" });
   try {
