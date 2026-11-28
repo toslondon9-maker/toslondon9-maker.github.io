@@ -39,9 +39,16 @@ function initReferral() {
   const setShareState = () => {
     const url = buildAffiliateLink(codeInput?.value);
     const hasCode = Boolean(sanitiseAffiliateCode(codeInput?.value));
-    if (link) { link.href = url; link.textContent = url; }
+    if (link) {
+      link.href = hasCode ? url : startFreeUrl;
+      link.textContent = hasCode ? url : "Enter your code to create your link";
+    }
     if (whatsapp) { whatsapp.href = buildReferralShareUrl(url); whatsapp.removeAttribute("aria-disabled"); }
     copyButton.disabled = !hasCode;
+    const affiliateCopy = document.querySelector("[data-affiliate-copy-link]");
+    const affiliateOpen = document.querySelector("[data-affiliate-open-link]");
+    if (affiliateCopy) affiliateCopy.disabled = !hasCode;
+    if (affiliateOpen) affiliateOpen.disabled = !hasCode;
     return url;
   };
   copyButton.addEventListener("click", async () => {
