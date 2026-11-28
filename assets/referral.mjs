@@ -39,9 +39,16 @@ function initReferral() {
   const setShareState = () => {
     const url = buildAffiliateLink(codeInput?.value);
     const hasCode = Boolean(sanitiseAffiliateCode(codeInput?.value));
-    if (link) { link.href = url; link.textContent = url; }
+    if (link) {
+      link.href = hasCode ? url : startFreeUrl;
+      link.textContent = hasCode ? url : "Enter your code to create your link";
+    }
     if (whatsapp) { whatsapp.href = buildReferralShareUrl(url); whatsapp.removeAttribute("aria-disabled"); }
     copyButton.disabled = !hasCode;
+    const affiliateCopy = document.querySelector("[data-affiliate-copy-link]");
+    const affiliateOpen = document.querySelector("[data-affiliate-open-link]");
+    if (affiliateCopy) affiliateCopy.disabled = !hasCode;
+    if (affiliateOpen) affiliateOpen.disabled = !hasCode;
     return url;
   };
   copyButton.addEventListener("click", async () => {
@@ -84,10 +91,17 @@ function initReferral() {
         const error = new Error("Submission was not saved. Please try again."); error.requestId = requestId; throw error;
       }
       application.reset();
+      application.classList.add("is-submitted");
       application.querySelectorAll("input, select, textarea, button").forEach((field) => { field.disabled = true; });
-      if (status) status.textContent = result.notification === "sent"
-        ? "Thank you — your application has been received and saved. Tariq has been notified."
-        : "Thank you — your application has been safely saved. The email notification is pending.";
+      if (submit) submit.textContent = "APPLICATION RECEIVED ✓";
+      const note = application.querySelector(".affiliateApplication__note");
+      if (note) note.hidden = true;
+      if (status) {
+        status.classList.add("is-success");
+        status.textContent = result.notification === "sent"
+          ? "Application received and saved securely. A confirmation email has been sent to you, and Tariq has been notified."
+          : "Application received and saved securely. Email notification is pending; Tariq will follow up.";
+      }
       const success = document.createElement("p");
       success.className = "affiliateApplication__success";
       success.setAttribute("role", "status");

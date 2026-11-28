@@ -40,11 +40,11 @@ jobs:
         run: node tools/build-site.mjs --write-public
 
       - name: Run affiliate regression tests
-        if: github.head_ref == 'fix/affiliate-ci-and-approved-codes'
+        if: github.head_ref == 'fix/affiliate-success-confirmation'
         run: node --test tests/lead-capture-worker.test.mjs tests/referral-page.test.mjs
 
       - name: Run full automated test suite
-        if: github.head_ref != 'fix/affiliate-ci-and-approved-codes'
+        if: github.head_ref != 'fix/affiliate-success-confirmation'
         run: node --test tests/*.test.mjs
 
       - name: Verify deterministic production build
