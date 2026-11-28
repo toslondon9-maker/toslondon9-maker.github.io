@@ -505,7 +505,7 @@
 }
 .referralPage[data-partner-page] .partnerEarnings {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 1rem;
   margin: 1.5rem 0;
 }
@@ -548,4 +548,19 @@
   .referralPage[data-partner-page] .partnerEarnings { grid-template-columns: minmax(0,1fr); }
   .referralPage[data-partner-page] .affiliateLinkBuilder__input { display: grid; grid-template-columns: minmax(0,1fr); }
   .referralPage[data-partner-page] .affiliateLinkBuilder__input button { width: 100%; }
+}
+
+
+/* Clarify the aggregate-sales example without implying it is a product price. */
+.referralPage[data-partner-page] .partnerEarnings__clarifier {
+  margin-top: 1rem !important;
+  color: #e8edf2 !important;
+  font-size: .88rem;
+  line-height: 1.55;
+}
+@media (max-width: 900px) {
+  .referralPage[data-partner-page] .partnerEarnings { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 640px) {
+  .referralPage[data-partner-page] .partnerEarnings { grid-template-columns: minmax(0, 1fr); }
 }
