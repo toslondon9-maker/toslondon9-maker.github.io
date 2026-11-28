@@ -27,6 +27,7 @@ import { insightsIndexPage } from "./pages/insights-index.mjs";
 import { insightsPrinciplesPage } from "./pages/insights-principles.mjs";
 import { insightsIntroductionPage } from "./pages/insights-introduction.mjs";
 import { insightsWorldWithinPage } from "./pages/insights-world-within.mjs";
+import { seoGuideDefinitions, seoGuidePage } from "./pages/insights-seo-articles.mjs";
 import { insightsMasterKeyDeepDivePage, insightsJourneyPage, insightsLawAttractionPage, insightsPeoplePage, insightsFoundationDevelopmentPage, insightsFoundationFirstStepPage, insightsFoundationQAPage, insightsPersonalCoachingPage, insightsImagineMeditationPage, insightsHaanelBiographyPage, insightsPowerWithinPage, insightsHowToStudyPage, insightsEnergyAttentionPage, insightsLifeRebuiltPage, insightsFoundationRestartPage, insightsFamiliarPage, insightsNextLevelPage } from "./pages/insights-source-article.mjs";
 
 const routeShells = Object.freeze({
@@ -130,6 +131,7 @@ export const routeRenderers = Object.freeze({
   [siteData.routes.insightsFamiliar]: (data, language = "en") => insightsFamiliarPage(data, language),
   [siteData.routes.insightsMasterKeyDeepDive]: (data, language = "en") => insightsMasterKeyDeepDivePage(data, language),
   [siteData.routes.insightsNextLevel]: (data, language = "en") => insightsNextLevelPage(data, language),
+  ...Object.fromEntries(seoGuideDefinitions.map((guide) => [siteData.routes[guide.routeKey], (data) => seoGuidePage(data, guide.id)])),
   [siteData.routes.aiMentors]: (data, language = "en") => aiMentorsPage(data, language),
   [siteData.routes.getTheBook]: (data, language = "en") => getTheBookPage(data, language),
   [siteData.routes.aboutTariq]: (data, language = "en") => aboutTariqPage(data, language),
