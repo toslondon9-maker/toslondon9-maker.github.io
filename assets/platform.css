@@ -1434,6 +1434,52 @@ main > article {
 .curriculumPage .weekVideo strong { color: var(--night); }
 .curriculumPage .weekVideo { background: #f7f1e5; border-color: var(--border); border-left-color: var(--gold); }
 
+/* Keep chapter video links distinct and readable within each weekly lesson. */
+.curriculumPage .chapterBody > .weekVideo {
+  display: flex;
+  width: 100%;
+  box-sizing: border-box;
+  align-items: center;
+  gap: 1rem;
+  margin: 1.25rem 0 1.5rem;
+  padding: 1rem 1.15rem;
+  border: 1px solid var(--border);
+  border-left: 4px solid var(--gold);
+  border-radius: .65rem;
+  background: #f7f1e5;
+  color: var(--night);
+  text-decoration: none;
+  line-height: 1.4;
+}
+.curriculumPage .chapterBody > .weekVideo > span:nth-child(2) {
+  display: grid;
+  gap: .2rem;
+  min-width: 0;
+}
+.curriculumPage .chapterBody > .weekVideo small {
+  color: #76531a;
+  font-size: .72rem;
+  font-weight: 800;
+  letter-spacing: .08em;
+}
+.curriculumPage .chapterBody > .weekVideo strong { display: block; }
+.curriculumPage .chapterBody > .weekVideo em {
+  display: block;
+  font-size: .82rem;
+  font-style: normal;
+}
+.curriculumPage .chapterBody > .weekVideo .weekVideoPlay {
+  flex: 0 0 2.5rem;
+}
+.curriculumPage .chapterBody > .weekVideo > b { margin-left: auto; }
+.curriculumPage .chapterBody > .weekVideo:hover,
+.curriculumPage .chapterBody > .weekVideo:focus-visible {
+  border-color: var(--gold);
+  outline: 2px solid transparent;
+  box-shadow: 0 0 0 2px var(--gold);
+}
+
+
 .curriculumCoachingCta {
   display: flex;
   flex-wrap: wrap;
