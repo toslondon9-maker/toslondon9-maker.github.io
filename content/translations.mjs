@@ -185,7 +185,7 @@ const translations = deepFreeze({
   "cta.foundation": { en: "Explore Foundation", es: "Explora Foundation" },
   "home.cta.whatsappQuestion": { en: "Questions? WhatsApp Tariq", es: "¿Tienes preguntas? Escribe a Tariq por WhatsApp" },
   "foundation.metaTitle": { en: "Foundation — 4-Week Master Key Coaching | Unleash Your Power", es: "Fundamentos — Coaching Master Key de 4 semanas | Unleash Your Power" },
-  "foundation.metaDescription": { en: "Build a dependable mental foundation across four guided weeks of Master Key study, practice and reflection.", es: "Construye una base mental sólida durante cuatro semanas guiadas de estudio, práctica y reflexión del Master Key." },
+  "foundation.metaDescription": { en: "Four weeks of Master Key study, four private 40-minute Zoom coaching calls, practical exercises and WhatsApp support to build a steady daily practice.", es: "Cuatro semanas de estudio del Master Key, cuatro sesiones privadas de Zoom de 40 minutos, ejercicios prácticos y apoyo por WhatsApp para crear una práctica diaria constante." },
   "foundation.eyebrow": { en: "FOUNDATION STAGE", es: "ETAPA DE FUNDAMENTOS" },
   "foundation.heading": { en: "Build focus and a stronger daily practice", es: "Desarrolla tu enfoque y una práctica diaria más sólida" },
   "foundation.intro": { en: "A focused four-week beginning for students ready to establish a dependable practice before moving through the wider 24-week journey.", es: "Un comienzo enfocado de cuatro semanas para estudiantes preparados para establecer una práctica sólida antes de continuar por el recorrido completo de 24 semanas." },
