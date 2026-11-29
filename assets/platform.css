@@ -10181,3 +10181,138 @@ html[data-theme="dark"] .analyticsConsent a { color: #F5F0E6; }
 .insightsSeoGuides__card h3 a:hover{text-decoration:underline}
 .insightsSeoGuides__card p{color:var(--muted);line-height:1.6}
 .insightsSeoGuides__label{font-size:.72rem;letter-spacing:.12em;font-weight:700;color:var(--gold)!important}
+
+
+/* Site-wide dark theme accessibility pass (2026-11-29).
+   Keep dark mode genuinely dark while ensuring all readable content, controls,
+   cards and data surfaces use the same high-contrast semantic palette. */
+html[data-theme="dark"] {
+  color-scheme: dark;
+  --ink: #F7F3EA;
+  --night: #061321;
+  --night-soft: #10283D;
+  --gold: #E0B85F;
+  --gold-bright: #F0CC7A;
+  --focus-ring: #F4C96B;
+  --cream: #0B1B2B;
+  --cream-deep: #142B40;
+  --paper: #172F45;
+  --white: #1B354C;
+  --muted: #C5D0DA;
+  --border: rgba(224, 184, 95, .42);
+  --shadow-card: 0 16px 38px rgba(0, 0, 0, .30);
+  --shadow-raised: 0 8px 22px rgba(0, 0, 0, .38);
+}
+html[data-theme="dark"],
+html[data-theme="dark"] body {
+  background: #0B1B2B;
+  color: #F7F3EA;
+}
+html[data-theme="dark"] main,
+html[data-theme="dark"] main > section,
+html[data-theme="dark"] main > article {
+  color: #F7F3EA;
+}
+html[data-theme="dark"] main :is(h1,h2,h3,h4,h5,h6,p,li,dt,dd,label,legend,summary,blockquote,figcaption,caption,th,td) {
+  color: inherit;
+}
+html[data-theme="dark"] main :is(small,.eyebrow,.muted,.text-muted,[class*="__meta"],[class*="__hint"],[class*="__note"],[class*="__supporting"]) {
+  color: #C5D0DA;
+}
+html[data-theme="dark"] main a:not(.button--primary):not(.button--secondary):not([class*="button"]) {
+  color: #F0CC7A;
+  text-decoration-color: rgba(240, 204, 122, .72);
+}
+html[data-theme="dark"] main a:not(.button--primary):not(.button--secondary):not([class*="button"]):visited {
+  color: #D9B7F0;
+}
+html[data-theme="dark"] main :is(input,textarea,select) {
+  color: #F7F3EA !important;
+  background: #10283D !important;
+  border-color: #B9934D !important;
+  caret-color: #F0CC7A;
+}
+html[data-theme="dark"] main :is(input,textarea,select)::placeholder {
+  color: #C5D0DA !important;
+  opacity: 1;
+}
+html[data-theme="dark"] main :is(input,textarea,select):focus-visible,
+html[data-theme="dark"] main button:focus-visible,
+html[data-theme="dark"] main a:focus-visible,
+html[data-theme="dark"] .siteHeader a:focus-visible,
+html[data-theme="dark"] .siteFooter a:focus-visible {
+  outline: 3px solid #F4C96B;
+  outline-offset: 3px;
+}
+html[data-theme="dark"] main :is([class*="Card"],[class*="card"],[class*="Panel"],[class*="panel"],[class*="Block"],[class*="block"],[class*="Tile"],[class*="tile"],[class*="Notice"],[class*="notice"],[class*="Callout"],[class*="callout"]) {
+  color: #F7F3EA;
+  border-color: rgba(224, 184, 95, .38);
+}
+html[data-theme="dark"] main :is([class*="Card"],[class*="card"],[class*="Panel"],[class*="panel"],[class*="Block"],[class*="block"],[class*="Tile"],[class*="tile"],[class*="Notice"],[class*="notice"],[class*="Callout"],[class*="callout"]):not([class*="Hero"]):not([class*="hero"]) {
+  background-color: #172F45;
+}
+html[data-theme="dark"] main :is([class*="Card"],[class*="card"],[class*="Panel"],[class*="panel"],[class*="Block"],[class*="block"],[class*="Tile"],[class*="tile"],[class*="Notice"],[class*="notice"],[class*="Callout"],[class*="callout"]) :is(h1,h2,h3,h4,p,li,span,strong,em,label,small) {
+  color: inherit;
+}
+html[data-theme="dark"] main :is(.referralHero__lead,.referralTrust,.referralInvite__url,.referralInvite__status,.referralCards article p,.sevenDayRegistration__notice,.sevenDayRegistration__supporting,.sevenDayDashboard__time,.sevenDayDashboard__completionMessage,.sevenDayLesson__workbookHint,.sevenDayLesson__workbookPrivacy,.sevenDayLesson__workbookStatus) {
+  color: #C5D0DA !important;
+}
+html[data-theme="dark"] .siteHeader,
+html[data-theme="dark"] .site-header,
+html[data-theme="dark"] .mobileNav__panel {
+  background: #061321;
+  color: #F7F3EA;
+  border-color: rgba(224, 184, 95, .42);
+}
+html[data-theme="dark"] .siteHeader :is(.brand,.brand__wordmark,.siteNav a,.languageSwitch,.languageSwitch button),
+html[data-theme="dark"] .site-header :is(.brand,.brand__wordmark,.siteNav a,.languageSwitch,.languageSwitch button),
+html[data-theme="dark"] .mobileNav__panel a {
+  color: #F7F3EA;
+}
+html[data-theme="dark"] .siteNav a:hover,
+html[data-theme="dark"] .languageSwitch button[aria-pressed="true"],
+html[data-theme="dark"] .mobileNav__panel a:hover {
+  color: #F0CC7A;
+}
+html[data-theme="dark"] .themeSwitch {
+  color: #F7F3EA;
+  background: #172F45;
+  border-color: #E0B85F;
+}
+html[data-theme="dark"] .themeSwitch:hover { background: #24435B; }
+html[data-theme="dark"] .siteFooter {
+  background: #061321;
+  color: #F7F3EA;
+  border-color: rgba(224, 184, 95, .38);
+}
+html[data-theme="dark"] .siteFooter :is(a,p,li,small) { color: #E7EDF2; }
+html[data-theme="dark"] .analyticsConsent {
+  background: #172F45;
+  color: #F7F3EA;
+  border-color: rgba(224, 184, 95, .42);
+}
+html[data-theme="dark"] .analyticsConsent :is(p,a,button) { color: #F7F3EA; }
+html[data-theme="dark"] .homePartnerLink,
+html[data-theme="dark"] .referralCta {
+  background: #061321;
+  color: #F7F3EA;
+}
+html[data-theme="dark"] .referralCta :is(h2,p,a) { color: #F7F3EA; }
+html[data-theme="dark"] .mksStudyRoom__sidebar .mksStudyRoom__stage a,
+html[data-theme="dark"] .mksStudyRoom__stageHeader {
+  background: #172F45;
+  color: #F7F3EA !important;
+  border-color: rgba(224, 184, 95, .5);
+}
+html[data-theme="dark"] .mksStudyRoom__sidebar .mksStudyRoom__stage a :is(span,strong),
+html[data-theme="dark"] .mksStudyRoom__stageHeader :is(h2,p) {
+  color: #F7F3EA !important;
+}
+html[data-theme="dark"] .mksStudyRoom__sidebar .mksStudyRoom__stage a:hover,
+html[data-theme="dark"] .mksStudyRoom__sidebar .mksStudyRoom__stage a:focus-visible {
+  background: #24435B;
+}
+html[data-theme="dark"] ::selection {
+  color: #061321;
+  background: #F0CC7A;
+}
