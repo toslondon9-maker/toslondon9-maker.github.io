@@ -10316,3 +10316,63 @@ html[data-theme="dark"] ::selection {
   color: #061321;
   background: #F0CC7A;
 }
+
+
+/* Follow-up dark-mode legibility hardening.
+   A number of page modules use literal light-theme text colours, so semantic
+   text elements must explicitly inherit the dark palette in dark mode. */
+html[data-theme="dark"] main :is(h1,h2,h3,h4,h5,h6,p,span,strong,em,b,i,small,li,dt,dd,label,legend,summary,blockquote,figcaption,caption,th,td) {
+  color: #F7F3EA !important;
+}
+html[data-theme="dark"] main :is(.eyebrow,[class*="__eyebrow"],[class*="__meta"],[class*="__hint"],[class*="__note"],[class*="__supporting"],[class*="__caption"],[class*="__muted"]) {
+  color: #C5D0DA !important;
+}
+html[data-theme="dark"] main :is(a:not([class*="button"]),a:not(.button--primary):not(.button--secondary)) {
+  color: #F0CC7A !important;
+}
+html[data-theme="dark"] main :is(button,.button--primary,.button--secondary,[role="button"]) {
+  color: #061321;
+}
+html[data-theme="dark"] main [style*="color:"] {
+  color: #F7F3EA !important;
+}
+html[data-theme="dark"] main [style*="background: #fff"],
+html[data-theme="dark"] main [style*="background:#fff"],
+html[data-theme="dark"] main [style*="background: white"],
+html[data-theme="dark"] main [style*="background-color: white"],
+html[data-theme="dark"] main [style*="background-color:#fff"],
+html[data-theme="dark"] main [style*="background-color: #fff"] {
+  background: #172F45 !important;
+  color: #F7F3EA !important;
+}
+html[data-theme="dark"] main :is(table,thead,tbody,tr,th,td,pre,code) {
+  border-color: rgba(224,184,95,.42);
+}
+html[data-theme="dark"] main :is(pre,code) {
+  background-color: #10283D;
+  color: #F7F3EA;
+}
+
+/* Desktop header utility stack: language selector above the theme switch.
+   This gives the logo/wordmark breathing room without hiding either control. */
+.headerUtilities {
+  display: flex;
+  flex: 0 0 auto;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: .08rem;
+  min-width: 3.7rem;
+}
+.headerUtilities .languageSwitch--header {
+  justify-content: center;
+}
+.headerUtilities .themeSwitch--header {
+  display: inline-flex;
+  min-height: 34px;
+  padding: .3rem .65rem;
+  font-size: .72rem;
+}
+@media (max-width: 1439px) {
+  .headerUtilities { display: none !important; }
+}
