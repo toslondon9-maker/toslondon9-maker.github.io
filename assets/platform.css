@@ -5717,6 +5717,17 @@ body {
 .navBook { white-space: nowrap; }
 .bookPage { color: var(--ink); background: var(--cream); }
 .bookHero { background: var(--night); color: var(--cream); }
+
+.bookLegacy { width: min(1120px, calc(100% - 2rem)); margin: 2rem auto 0; display: grid; grid-template-columns: 1.2fr .8fr; gap: 1.5rem; align-items: stretch; }
+.bookLegacy__copy, .bookLegacy__quote { margin: 0; padding: clamp(1.25rem, 3vw, 2rem); border: 1px solid var(--border); border-radius: var(--radius-card); }
+.bookLegacy__copy { background: #fff8e8; color: var(--night); }
+.bookLegacy__copy .eyebrow { color: #76531a; font-size: .75rem; font-weight: 800; letter-spacing: .09em; }
+.bookLegacy__copy > p:last-child { margin: .65rem 0 0; font-family: Georgia, serif; font-size: clamp(1.08rem, 2vw, 1.3rem); line-height: 1.55; }
+.bookLegacy__quote { display: flex; flex-direction: column; justify-content: center; background: var(--night); color: var(--cream); }
+.bookLegacy__quote p { margin: 0 0 1rem; color: var(--gold-bright); font-family: Georgia, serif; font-size: clamp(1.15rem, 2vw, 1.45rem); line-height: 1.45; }
+.bookLegacy__quote cite { color: var(--gold-bright); font-family: Georgia, serif; font-size: 1.15rem; font-style: normal; font-weight: 800; }
+@media (max-width: 760px) { .bookLegacy { grid-template-columns: 1fr; } }
+
 .bookHero__inner, .bookOptions, .bookChoose, .bookMessage, .certificateSection, .aboutTariqIntro { width: min(1120px, calc(100% - 2rem)); margin: 0 auto; }
 .bookHero__inner { min-height: 24rem; padding: 4rem 0; display: grid; grid-template-columns: 1.25fr .75fr; gap: 3rem; align-items: center; }
 .bookHero h1 { max-width: 12ch; font-size: clamp(2.5rem, 5vw, 4.8rem); line-height: .95; margin: .5rem 0 1.25rem; }
