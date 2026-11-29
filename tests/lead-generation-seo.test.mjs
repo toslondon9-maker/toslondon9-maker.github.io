@@ -45,8 +45,8 @@ test("the lead-generation SEO plan documents the keyword-to-page map and all fun
 test("every SEO guide links readers to the free introduction, Foundation and Complete Journey", () => {
   for (const guide of seoGuideDefinitions) {
     const page = seoGuidePage(siteData, guide.id);
-    assert.match(page.body, /href="\\/start-free\\/"/, guide.id + " free introduction link");
-    assert.match(page.body, /href="\\/foundation\\/"/, guide.id + " Foundation link");
-    assert.match(page.body, /href="\\/complete-journey\\/"/, guide.id + " Complete Journey link");
+    assert.match(page.body, /href="\/start-free\/"/, guide.id + " free introduction link");
+    assert.match(page.body, /href="\/foundation\/"/, guide.id + " Foundation link");
+    assert.match(page.body, /href="\/complete-journey\/"/, guide.id + " Complete Journey link");
   }
 });
