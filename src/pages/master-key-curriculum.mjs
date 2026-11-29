@@ -55,6 +55,13 @@ const chapterVideos = Object.freeze({
   2: "https://photos.google.com/search/CgZWaWRlb3MiCBIGCgQqAggBKN+0mvePNA%3D%3D/photo/AF1QipO7x3Zc8oNkYOlb3Ef0Lnnk_N7TQCWu2gsrwHFD",
   3: "https://photos.google.com/search/CgZWaWRlb3MiCBIGCgQqAggBKLbc%2FfWPNA%3D%3D/photo/AF1QipN0t6Aoci1rOGfEm1SPcRENKbtqiHzr1TXTVwOq",
   4: "https://photos.google.com/search/CgZWaWRlb3MiCBIGCgQqAggBKLbc%2FfWPNA%3D%3D/photo/AF1QipMEAHCw-7xIqNsdkLlaDCWNWW3CZZ1UFZLcMT_P",
+  5: "https://photos.google.com/share/AF1QipO6I8TEvlXKVm27XmulStgWtB6_jQ28jh4IGXktho_t6KeUopdedogqMDsZsh5oFg/photo/AF1QipMtV7Ctl8KA6U_Y3SJ_wchEsw4PQfv20PksVXRe?key=TkM4bVIwcjh3aUQtT09fbk5LakJHR1EyQ2lwTkxB",
+  6: "https://photos.google.com/share/AF1QipO6I8TEvlXKVm27XmulStgWtB6_jQ28jh4IGXktho_t6KeUopdedogqMDsZsh5oFg/photo/AF1QipP1KL7z6ekU0N79DY0NacD7g_E_2NH3aV38uHG_?key=TkM4bVIwcjh3aUQtT09fbk5LakJHR1EyQ2lwTkxB",
+  7: "https://photos.google.com/share/AF1QipO6I8TEvlXKVm27XmulStgWtB6_jQ28jh4IGXktho_t6KeUopdedogqMDsZsh5oFg/photo/AF1QipNRbSfLNV91n1KOO5awnZVzo5HCYF4PW2iQBEZL?key=TkM4bVIwcjh3aUQtT09fbk5LakJHR1EyQ2lwTkxB",
+  8: "https://photos.google.com/share/AF1QipO6I8TEvlXKVm27XmulStgWtB6_jQ28jh4IGXktho_t6KeUopdedogqMDsZsh5oFg/photo/AF1QipNYmPMF-GVD_tU5KMt_vk_LO4Us_pZ071_tlDMA?key=TkM4bVIwcjh3aUQtT09fbk5LakJHR1EyQ2lwTkxB",
+  9: "https://photos.google.com/share/AF1QipO6I8TEvlXKVm27XmulStgWtB6_jQ28jh4IGXktho_t6KeUopdedogqMDsZsh5oFg/photo/AF1QipNo1_it53jQwwA5qWiF_FbrJx91jRtz_D_nlhEI?key=TkM4bVIwcjh3aUQtT09fbk5LakJHR1EyQ2lwTkxB",
+  10: "https://photos.google.com/share/AF1QipO6I8TEvlXKVm27XmulStgWtB6_jQ28jh4IGXktho_t6KeUopdedogqMDsZsh5oFg/photo/AF1QipMDF2cAsWnGwCrv3M3q65sIjILEdLQlEcgrGMm6?key=TkM4bVIwcjh3aUQtT09fbk5LakJHR1EyQ2lwTkxB",
+  11: "https://photos.google.com/share/AF1QipO6I8TEvlXKVm27XmulStgWtB6_jQ28jh4IGXktho_t6KeUopdedogqMDsZsh5oFg/photo/AF1QipM0_FOtc69j8ZW26v0sTqT_w0Tlhz6bWjOJfv7o?key=TkM4bVIwcjh3aUQtT09fbk5LakJHR1EyQ2lwTkxB",
 });
 
 const roomCopy = Object.freeze({
@@ -109,7 +116,7 @@ function renderChapters(language) {
     }
     chapter = transformQuestions(chapter);
     chapter = chapter.replace('<div class="aiMastery">', `${renderLessonAudio(index + 1, copy)}<div class="aiMastery">`);
-    if (chapterVideos[index + 1]) chapter = chapter.replace("<h3>Introduction</h3>", `<h3>Introduction</h3>${chapterVideoCard(index + 1, chapterVideos[index + 1])}`);
+    if (chapterVideos[index + 1]) chapter = chapter.replace("<h3>Introduction</h3>", `${chapterVideoCard(index + 1, chapterVideos[index + 1])}<h3>Introduction</h3>`);
     chapter = chapter.replace("</div></details>", `${chapterNavigation(index, copy)}</div></details>`);
     return { index, title: chapter.match(/<summary>[\s\S]*?<strong>([\s\S]*?)<\/strong>/)?.[1] ?? `${copy.week} ${index + 1}`, html: chapter };
   });
