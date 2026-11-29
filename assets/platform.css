@@ -10316,3 +10316,72 @@ html[data-theme="dark"] ::selection {
   color: #061321;
   background: #F0CC7A;
 }
+
+
+/* AI Study Companion: restore readable text throughout dark mode. */
+html[data-theme="dark"] .aiMentorPage {
+  color: #F7F3EA;
+}
+html[data-theme="dark"] .aiMentorPage :is(h1,h2,h3,h4,h5,h6,p,li,label,summary,strong,span,small,pre,blockquote,figcaption) {
+  color: #F7F3EA;
+}
+html[data-theme="dark"] .aiMentorPage :is(.eyebrow,.aiMentorStudyCard .eyebrow,.aiMentorCopyFeedback) {
+  color: #F0CC7A;
+}
+html[data-theme="dark"] .aiMentorPage :is(.aiMentorHero__intro,.aiMentorHero__early,.aiMentorValue > p:not(.eyebrow),.aiMentorClosing > p,.aiMentorSelectedChapter,.aiMentorChoice span,.aiMentorChat__status,.aiMentorChat__disclosure,.aiMentorPrompt__notice) {
+  color: #D7E0E8;
+}
+html[data-theme="dark"] .aiMentorPage :is(.aiMentorHero h1,.aiMentorBuilder h2,.aiMentorControl h3,.aiMentorChoice strong,.aiMentorChapterLabel,.aiMentorQuestion label,.aiMentorValue > h2,.aiMentorValue__grid h3) {
+  color: #FFFFFF;
+}
+html[data-theme="dark"] .aiMentorPage .aiMentorHero__layout .aiMentorHero__quietCta,
+html[data-theme="dark"] .aiMentorPage .aiMentorHero__layout .aiMentorHero__quietCta *,
+html[data-theme="dark"] .aiMentorPage .aiMentorHero__layout .aiMentorHero__quietCta:visited,
+html[data-theme="dark"] .aiMentorPage .aiMentorHero__layout .aiMentorHero__quietCta:hover,
+html[data-theme="dark"] .aiMentorPage .aiMentorHero__layout .aiMentorHero__quietCta:focus,
+html[data-theme="dark"] .aiMentorPage .aiMentorHero__layout .aiMentorHero__quietCta:focus-visible,
+html[data-theme="dark"] .aiMentorPage .aiMentorHero__layout .aiMentorHero__quietCta:active {
+  color: #FFFFFF !important;
+  -webkit-text-fill-color: #FFFFFF !important;
+}
+html[data-theme="dark"] .aiMentorPage .aiMentorChoice,
+html[data-theme="dark"] .aiMentorPage .aiMentorPurpose,
+html[data-theme="dark"] .aiMentorPage .aiMentorChapterSelect,
+html[data-theme="dark"] .aiMentorPage .aiMentorStarters button,
+html[data-theme="dark"] .aiMentorPage .aiMentorQuestion textarea {
+  color: #FFFFFF !important;
+  background: #10283D !important;
+  border-color: rgba(224, 184, 95, .55);
+}
+html[data-theme="dark"] .aiMentorPage .aiMentorChoice[aria-pressed="true"],
+html[data-theme="dark"] .aiMentorPage .aiMentorPurpose[aria-pressed="true"] {
+  color: #FFFFFF !important;
+  background: #061321 !important;
+}
+html[data-theme="dark"] .aiMentorPage .aiMentorChoice[aria-pressed="true"] :is(strong,span),
+html[data-theme="dark"] .aiMentorPage .aiMentorPurpose[aria-pressed="true"] {
+  color: #FFFFFF !important;
+  -webkit-text-fill-color: #FFFFFF !important;
+}
+html[data-theme="dark"] .aiMentorPage .aiMentorChat,
+html[data-theme="dark"] .aiMentorPage .aiMentorMessages,
+html[data-theme="dark"] .aiMentorPage .aiMentorValue__grid article {
+  color: #F7F3EA;
+  background: #172F45;
+}
+html[data-theme="dark"] .aiMentorPage .aiMentorMessage,
+html[data-theme="dark"] .aiMentorPage .aiMentorMessage--assistant {
+  color: #FFFFFF;
+  background: #10283D;
+  border-color: rgba(224, 184, 95, .45);
+}
+html[data-theme="dark"] .aiMentorPage .aiMentorMessage--user {
+  color: #FFFFFF;
+  background: #061321;
+}
+html[data-theme="dark"] .aiMentorPage .aiMentorPrompt h2 {
+  color: #FFFFFF;
+}
+html[data-theme="dark"] .aiMentorPage .aiMentorClosing h2 {
+  color: #FFFFFF;
+}
