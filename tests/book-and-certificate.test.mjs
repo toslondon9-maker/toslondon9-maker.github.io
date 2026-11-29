@@ -30,7 +30,7 @@ test("book route exposes only verified direct purchase destinations safely", () 
   assert.match(page.body, /First published together in 1916/);
   assert.match(page.body, /time-honored lessons includes study questions and responses/);
   assert.match(page.body, /an invisible and invincible power/);
-  assert.match(page.body, /— Charles F\\. Haanel/);
+  assert.match(page.body, /— Charles F\. Haanel/);
   assert.doesNotMatch(page.body, /\.pdf/i);
 });
 
