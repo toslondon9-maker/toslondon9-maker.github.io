@@ -116,7 +116,7 @@ function renderChapters(language) {
     }
     chapter = transformQuestions(chapter);
     chapter = chapter.replace('<div class="aiMastery">', `${renderLessonAudio(index + 1, copy)}<div class="aiMastery">`);
-    if (chapterVideos[index + 1]) chapter = chapter.replace("<h3>Introduction</h3>", `<h3>Introduction</h3>${chapterVideoCard(index + 1, chapterVideos[index + 1])}`);
+    if (chapterVideos[index + 1]) chapter = chapter.replace("<h3>Introduction</h3>", `${chapterVideoCard(index + 1, chapterVideos[index + 1])}<h3>Introduction</h3>`);
     chapter = chapter.replace("</div></details>", `${chapterNavigation(index, copy)}</div></details>`);
     return { index, title: chapter.match(/<summary>[\s\S]*?<strong>([\s\S]*?)<\/strong>/)?.[1] ?? `${copy.week} ${index + 1}`, html: chapter };
   });
