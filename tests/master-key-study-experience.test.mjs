@@ -41,6 +41,7 @@ test("Visualisation weeks 5–11 include their matching Google Photos guided les
   for (let week = 5; week <= 11; week += 1) {
     assert.match(html, new RegExp(String.raw`aria-label="Watch the Week ${week} Master Key lesson video`));
     assert.match(html, new RegExp(videoIds[week - 5]));
+    assert.match(html, new RegExp(String.raw`<a class="weekVideo"[^>]*>.*?<\/a><h3>Introduction<\/h3>`, "s"));
   }
   const spanish = curriculumPage("es");
   assert.equal((spanish.match(/class="weekVideo"/g) ?? []).length, (html.match(/class="weekVideo"/g) ?? []).length);
