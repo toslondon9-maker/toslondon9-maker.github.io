@@ -340,8 +340,8 @@ test("the Does Any of This Feel Familiar article is registered with a branded do
 });
 
 
-test("ten new SEO guides are generated as indexable routes with metadata, internal links and hub discovery", () => {
-  assert.equal(seoGuideDefinitions.length, 10);
+test("all SEO guides are generated as indexable routes with metadata, internal links and hub discovery", () => {
+  assert.equal(seoGuideDefinitions.length, 11);
   const hub = insightsIndexPage().body;
   for (const guide of seoGuideDefinitions) {
     const page = seoGuidePage(siteData, guide.id);
