@@ -57,3 +57,12 @@ test("page shell loads theme module and applies saved preference before styleshe
   assert.match(html, /src="\/assets\/site-theme\.mjs\?v=20261121-global-theme-1"/);
   assert.ok(html.indexOf('localStorage.getItem("uyp.theme")') < html.indexOf('rel="stylesheet" href="/assets/platform.css'));
 });
+
+test("dark theme defines readable site-wide semantic colours and accessible focus states", async () => {
+  const { readFile } = await import("node:fs/promises");
+  const css = await readFile(new URL("../assets/platform.css", import.meta.url), "utf8");
+  assert.match(css, /html\[data-theme="dark"\][\s\S]*--ink:\s*#F7F3EA/i);
+  assert.match(css, /--muted:\s*#C5D0DA/i);
+  assert.match(css, /html\[data-theme="dark"\].*:focus-visible[\s\S]*outline:\s*3px solid #F4C96B/i);
+  assert.match(css, /html\[data-theme="dark"\] main :is\(input,textarea,select\)/);
+});
