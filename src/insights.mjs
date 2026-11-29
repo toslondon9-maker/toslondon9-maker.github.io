@@ -1,5 +1,6 @@
 import { siteData } from "../content/site-data.mjs";
 import { t } from "../content/translations.mjs";
+import { seoGuideDefinitions } from "./pages/insights-seo-articles.mjs";
 
 function escapeHtml(value) {
   return String(value).replaceAll("&", "&amp;").replaceAll("<", "&lt;").replaceAll(">", "&gt;").replaceAll('"', "&quot;").replaceAll("'", "&#39;");
@@ -40,15 +41,19 @@ export function renderInsightCard({ id, href, language = "en", compact = false }
 export function renderInsightsPreview({ language = "en", data = siteData, compact = false } = {}) {
   const routeKeys = { masterKeyDeepDive: "insightsMasterKeyDeepDive", nextLevel: "insightsNextLevel", familiar: "insightsFamiliar", foundationRestart: "insightsFoundationRestart", lifeRebuilt: "insightsLifeRebuilt", howToStudy: "insightsHowToStudy", haanelBiography: "insightsHaanelBiography", powerWithin: "insightsPowerWithin", personalCoaching: "insightsPersonalCoaching", imagineMeditation: "insightsImagineMeditation", foundationDevelopment: "insightsFoundationDevelopment", foundationFirstStep: "insightsFoundationFirstStep", foundationQA: "insightsFoundationQA", people: "insightsPeople", journey: "insightsJourney", lawAttraction: "insightsLawAttraction", introduction: "insightsIntroduction", principles: "insightsPrinciples", worldWithin: "insightsWorldWithin" };
   routeKeys.energyAttention = "insightsEnergyAttention";
-  const compactPreviewIds = ["masterKeyDeepDive", "lifeRebuilt", "familiar"];
-  const selectedArticles = compact
-    ? compactPreviewIds.map((id) => insightsArticles.find(([articleId]) => articleId === id)).filter(Boolean)
-    : insightsArticles.slice(-4).reverse();
-  const cards = selectedArticles.map(([id]) => {
-    const routeKey = routeKeys[id];
-    const href = data.routes[routeKey] ?? siteData.routes[routeKey];
-    if (!href) throw new Error(`Missing Insights route for ${id}`);
-    return renderInsightCard({ id, href, language, compact });
-  }).join("");
+  const compactGuides = seoGuideDefinitions.slice(0, 3);
+  const cards = compact
+    ? compactGuides.map((guide, index) => {
+        const href = data.routes[guide.routeKey] ?? siteData.routes[guide.routeKey];
+        if (!href) throw new Error(`Missing Insights route for ${guide.id}`);
+        const number = String(30 - index).padStart(2, "0");
+        return `<article class="insightsPreview__card insightsPreview__card--compact"><span class="insightsPreview__number" aria-hidden="true">${number}</span><p class="insightsPreview__category">PRACTICAL GUIDE</p><h3><a href="${escapeHtml(href)}">${escapeHtml(guide.title)}</a></h3><p>${escapeHtml(guide.excerpt)}</p><p><a class="button--text" href="${escapeHtml(href)}">Read the guide</a></p></article>`;
+      }).join("")
+    : insightsArticles.slice(-4).reverse().map(([id]) => {
+        const routeKey = routeKeys[id];
+        const href = data.routes[routeKey] ?? siteData.routes[routeKey];
+        if (!href) throw new Error(`Missing Insights route for ${id}`);
+        return renderInsightCard({ id, href, language, compact });
+      }).join("");
   return `<section class="homeSection insightsPreview" data-home-section="insights" aria-labelledby="insights-preview-title"><div class="homeSection__inner"><p class="eyebrow" data-i18n="insights.preview.eyebrow">${escapeHtml(t("insights.preview.eyebrow", language))}</p><h2 id="insights-preview-title" data-i18n="insights.preview.title">${escapeHtml(t("insights.preview.title", language))}</h2><p class="homeSection__intro" data-i18n="insights.preview.intro">${escapeHtml(t("insights.preview.intro", language))}</p><div class="insightsPreview__grid">${cards}</div><p class="insightsPreview__all"><a class="button--secondary" href="${data.routes.insights}" data-i18n="insights.preview.viewAll">${escapeHtml(t("insights.preview.viewAll", language))}</a></p></div></section>`;
 }
