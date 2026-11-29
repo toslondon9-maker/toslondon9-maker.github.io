@@ -27,6 +27,25 @@ test("Master Key page provides the calm 24-chapter Study Room around the preserv
   }
 });
 
+test("Visualisation weeks 5–11 include their matching Google Photos guided lesson videos", () => {
+  const html = curriculumPage();
+  const videoIds = [
+    "AF1QipMtV7Ctl8KA6U_Y3SJ_wchEsw4PQfv20PksVXRe",
+    "AF1QipP1KL7z6ekU0N79DY0NacD7g_E_2NH3aV38uHG_",
+    "AF1QipNRbSfLNV91n1KOO5awnZVzo5HCYF4PW2iQBEZL",
+    "AF1QipNYmPMF-GVD_tU5KMt_vk_LO4Us_pZ071_tlDMA",
+    "AF1QipNo1_it53jQwwA5qWiF_FbrJx91jRtz_D_nlhEI",
+    "AF1QipMDF2cAsWnGwCrv3M3q65sIjILEdLQlEcgrGMm6",
+    "AF1QipM0_FOtc69j8ZW26v0sTqT_w0Tlhz6bWjOJfv7o",
+  ];
+  for (let week = 5; week <= 11; week += 1) {
+    assert.match(html, new RegExp(String.raw`aria-label="Watch the Week ${week} Master Key lesson video`));
+    assert.match(html, new RegExp(videoIds[week - 5]));
+  }
+  const spanish = curriculumPage("es");
+  assert.equal((spanish.match(/class="weekVideo"/g) ?? []).length, (html.match(/class="weekVideo"/g) ?? []).length);
+});
+
 test("each of the 24 weekly study chapters includes its matching local audio lesson", () => {
   const html = curriculumPage();
   assert.equal((html.match(/class="mksStudyRoom__audio"/g) ?? []).length, 24);
