@@ -350,8 +350,8 @@ test("all SEO guides are generated as indexable routes with metadata, internal l
     assert.equal(page.description, guide.description);
     assert.equal(page.structuredData[0]["@type"], "Article");
     assert.equal(page.structuredData[0].keywords, guide.keyword);
-    assert.match(page.body, /href="\\/start-free\\/"/);
-    assert.match(page.body, /href="\\/foundation\\/"/);
+    assert.match(page.body, /href="\/start-free\/"/);
+    assert.match(page.body, /href="\/foundation\/"/);
     assert.match(hub, new RegExp(guide.slug));
   }
 });
