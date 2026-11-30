@@ -61,6 +61,8 @@ test("footer includes mission, primary routes, policies, language and copyright"
   assert.match(html, /href="\/terms\/"/);
   assert.match(html, />EN<.*>ES</s);
   assert.match(html, /© \d{4} Unleash Your Power/);
+  assert.equal((html.match(/href="\/podcasts\//g) ?? []).length, 1);
+  assert.doesNotMatch(html, /siteFooter__podcasts/);
 });
 
 test("footer includes one accessible X social link in English and Spanish", () => {
