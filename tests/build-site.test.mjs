@@ -102,6 +102,17 @@ test("buildSite writes the canonical route tree deterministically", async () => 
       "insights/eight-principles-master-key-system/index.html",
       "insights/introduction-charles-haanel-master-key-system/index.html",
       "insights/world-within-and-world-without/index.html",
+      "insights/master-key-system-beginners-guide/index.html",
+      "insights/concentration-exercises-for-beginners/index.html",
+      "insights/develop-mental-discipline-daily/index.html",
+      "insights/visualisation-exercises-for-goal-setting/index.html",
+      "insights/set-clear-goals-and-take-action/index.html",
+      "insights/master-key-system-study-journal/index.html",
+      "insights/apply-master-key-system-everyday/index.html",
+      "insights/improve-focus-at-work-and-home/index.html",
+      "insights/choosing-a-personal-development-coach/index.html",
+      "insights/after-free-master-key-system-course-foundation/index.html",
+      "insights/ai-master-key-system-study-companion/index.html",
       "get-the-book/index.html",
       "ai-mentors/index.html",
       "contact/index.html",
@@ -147,7 +158,7 @@ test("every public route builds with unique metadata, bilingual copy hooks, and 
   try {
     const result = await buildSite({ outputRoot });
     const pageFiles = result.files.filter((file) => file.endsWith("index.html"));
-    assert.equal(pageFiles.length, 55);
+    assert.equal(pageFiles.length, 66);
 
     const globalPageFiles = pageFiles.filter((file) => [
       "index.html",

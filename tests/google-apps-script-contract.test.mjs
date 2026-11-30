@@ -309,10 +309,10 @@ test("Day 7 sequence email includes the existing Foundation and complete-journey
   for (let day = 2; day <= 7; day += 1) app.runSequence(new Date(`2026-09-${String(3 + day).padStart(2, "0")}T09:00:00+02:00`));
   assert.equal(app.sentEmails.length, 8);
   const email = app.sentEmails[7];
-  assert.match(email[2], /https:\/\/www\.paypal\.com\/ncp\/payment\/V5QYXZZS6KQE2/);
-  assert.match(email[2], /https:\/\/unleashyourpowerwithtariq\.com\/master-key-system\//);
-  assert.match(email[3].htmlBody, /V5QYXZZS6KQE2/);
-  assert.match(email[3].htmlBody, /master-key-system/);
+  assert.match(email[2], /https:\/\/unleashyourpowerwithtariq\.com\/foundation\//);
+  assert.match(email[2], /https:\/\/unleashyourpowerwithtariq\.com\/complete-journey\//);
+  assert.match(email[3].htmlBody, /\/foundation\//);
+  assert.match(email[3].htmlBody, /\/complete-journey\//);
   assert.match(email[2], /Congratulations.+reached the end of your Free 7-Day Experience/);
   assert.match(email[2], /free 15-minute WhatsApp conversation/);
   assert.match(email[2], new RegExp(bookingUrl.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")));

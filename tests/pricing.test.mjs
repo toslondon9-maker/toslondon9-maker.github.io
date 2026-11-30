@@ -60,7 +60,8 @@ test("public paid routes render every approved price in both languages and keep 
   assert.match(spanish, /Todos los precios se muestran en GBP/);
   assert.doesNotMatch(english, /approximately €|aproximadamente €/);
   assert.doesNotMatch(spanish, /approximately €|aproximadamente €/);
-  assert.match(english, /GBP is the payment currency/);
+  assert.doesNotMatch(english, /€|\\bEUR\\b/);
+  assert.doesNotMatch(spanish, /€|\\bEUR\\b/);
 });
 
 test("Foundation, homepage and FAQ use paired pricing while free and book pages stay unpriced", async () => {
@@ -102,16 +103,15 @@ test("PayPal URLs and GBP amounts remain unchanged", () => {
   });
 });
 
-test("generated public HTML does not leave an approved paid offer GBP-only", async () => {
+test("published paid-offer pricing is GBP-only in English and Spanish", async () => {
   const files = ["index.html", "foundation/index.html", "coaching/index.html", "faq/index.html", "start-free/index.html", "start-free/day-7-make-it-part-of-how-you-live/index.html"];
   for (const relativeFile of files) {
     const html = await readFile(path.join(root, relativeFile), "utf8");
-    assert.doesNotMatch(html, /(?:approximately|aproximadamente) €|(?:approximately|aproximadamente) desde €/);
-    for (const value of Object.values(pricing)) {
-      if (!html.includes(value.gbp)) continue;
-      assert.match(html, new RegExp(escapeRegExp(value.en.split(" / ")[0])));
-      assert.match(html, new RegExp(escapeRegExp(value.en.split(" / ")[1])));
-    }
+    assert.doesNotMatch(html, /€|\bEUR\b|euros?/i);
+  }
+  for (const value of Object.values(pricing)) {
+    assert.match(value.en, /£[\\d,]+/);
+    assert.match(value.es, /£[\\d,]+/);
   }
 });
 

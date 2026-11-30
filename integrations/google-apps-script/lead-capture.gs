@@ -80,8 +80,8 @@ function sequenceEmail(firstName, lesson, language) {
     ? "<p>Hola " + name + ",</p><p>" + escapeHtml(intro) + ".</p><p>" + escapeHtml(message) + "</p><p>" + quiet + "</p><p><a href=\"" + url + "\">" + start + "</a></p>"
     : "<p>Hi " + name + ",</p><p>" + escapeHtml(intro) + ".</p><p>" + escapeHtml(message) + "</p><p>" + quiet + "</p><p><a href=\"" + url + "\">" + start + "</a></p>";
   if (lesson.day === 7) {
-    const foundationUrl = "https://www.paypal.com/ncp/payment/V5QYXZZS6KQE2";
-    const journeyUrl = "https://unleashyourpowerwithtariq.com/master-key-system/";
+    const foundationUrl = "https://unleashyourpowerwithtariq.com/foundation/";
+    const journeyUrl = "https://unleashyourpowerwithtariq.com/complete-journey/";
     const congratulations = spanish ? "Enhorabuena: has llegado al final de tu experiencia gratuita de 7 días." : "Congratulations — you have reached the end of your Free 7-Day Experience.";
     const next = spanish ? "Si quieres continuar, puedes explorar Foundation de cuatro semanas por £97 o conocer el recorrido completo de 24 semanas." : "If you would like to continue, you can explore the four-week Foundation stage for £97 or the complete 24-week journey.";
     const whatsapp = spanish ? "Si te ayudaría conversar, puedes reservar una conversación gratuita de 15 minutos por WhatsApp con Tariq." : "If a conversation would help, you can book a free 15-minute WhatsApp conversation with Tariq.";

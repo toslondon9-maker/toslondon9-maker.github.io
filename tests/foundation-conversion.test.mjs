@@ -10,15 +10,15 @@ const translationExpectations = {
   "conversion.next.step1Title": ["START FREE", "EMPIEZA GRATIS"],
   "conversion.next.step1Body": ["Experience 7 Days to Change the Way You Use Your Mind through guided Master Key System study, reflection and practical exercises.", "Vive 7 días para cambiar la forma en que usas tu mente mediante el estudio guiado del Sistema de la Llave Maestra, la reflexión y ejercicios prácticos."],
   "conversion.next.step2Title": ["BUILD YOUR FOUNDATION", "CONSTRUYE TUS FUNDAMENTOS"],
-  "conversion.next.step2Body": ["If the journey feels right for you, continue with Foundation for £97 / €114: four progressive lessons across four weeks, one private 40-minute live Zoom coaching call each week, four calls total, workbook and online lessons, and WhatsApp support.", "Si sientes que este camino es adecuado para ti, continúa con Fundamentos por £97 / €114: cuatro lecciones progresivas durante cuatro semanas, una llamada privada de coaching por Zoom en directo de 40 minutos cada semana, cuatro llamadas en total, cuaderno y lecciones online, y apoyo por WhatsApp."],
+  "conversion.next.step2Body": ["If the journey feels right for you, continue with Foundation for £97: four progressive lessons across four weeks, one private 40-minute live Zoom coaching call each week, four calls total, workbook and online lessons, and WhatsApp support.", "Si sientes que este camino es adecuado para ti, continúa con Fundamentos por £97: cuatro lecciones progresivas durante cuatro semanas, una llamada privada de coaching por Zoom en directo de 40 minutos cada semana, cuatro llamadas en total, cuaderno y lecciones online, y apoyo por WhatsApp."],
   "conversion.next.step3Title": ["GO DEEPER, AT YOUR PACE", "PROFUNDIZA, A TU RITMO"],
   "conversion.next.step3Body": ["Continue through Visualisation, Concentration and Integration & Mastery—or join the complete 24-week journey.", "Continúa con Visualización, Concentración e Integración y dominio, o únete al recorrido completo de 24 semanas."],
   "conversion.next.cta": ["START YOUR 7 DAYS", "EMPIEZA TUS 7 DÍAS"],
   "conversion.foundation.eyebrow": ["YOUR NEXT STEP", "TU SIGUIENTE PASO"],
   "conversion.foundation.heading": ["You completed 7 Days to Change the Way You Use Your Mind.", "Has completado 7 días para cambiar la forma en que usas tu mente."],
-  "conversion.foundation.body": ["If the journey feels right, continue with Foundation for £97 / €114: four progressive lessons across four weeks, one private 40-minute live Zoom coaching call each week, four calls total, workbook and online lessons, and WhatsApp support.", "Si el recorrido encaja contigo, continúa con Fundamentos por £97 / €114: cuatro lecciones progresivas durante cuatro semanas, una llamada privada de coaching por Zoom en directo de 40 minutos cada semana, cuatro llamadas en total, cuaderno y lecciones online, y apoyo por WhatsApp."],
+  "conversion.foundation.body": ["If the journey feels right, continue with Foundation for £97: four progressive lessons across four weeks, one private 40-minute live Zoom coaching call each week, four calls total, workbook and online lessons, and WhatsApp support.", "Si el recorrido encaja contigo, continúa con Fundamentos por £97: cuatro lecciones progresivas durante cuatro semanas, una llamada privada de coaching por Zoom en directo de 40 minutos cada semana, cuatro llamadas en total, cuaderno y lecciones online, y apoyo por WhatsApp."],
   "conversion.foundation.qualification": ["Individual outcomes depend on your circumstances, participation and consistent practice.", "Los resultados individuales dependen de tus circunstancias, participación y práctica constante."],
-  "conversion.foundation.cta": ["CONTINUE TO FOUNDATION — £97 / €114", "CONTINÚA CON FUNDAMENTOS — £97 / €114"],
+  "conversion.foundation.cta": ["CONTINUE TO FOUNDATION — £97", "CONTINÚA CON FUNDAMENTOS — £97"],
   "conversion.foundation.secondary": ["KEEP EXPLORING", "SEGUIR EXPLORANDO"],
 };
 
@@ -65,7 +65,8 @@ test("renderFoundationNextStep renders the gated Foundation route offer", () => 
   assert.match(html, /^<section[^>]+class="foundationNextStep"[^>]+aria-labelledby="foundation-next-heading"/);
   assert.match(html, /<p class="eyebrow" data-i18n="conversion.foundation.eyebrow">YOUR NEXT STEP<\/p>/);
   assert.match(html, /<h2 id="foundation-next-heading" data-i18n="conversion.foundation.heading">You completed 7 Days to Change the Way You Use Your Mind\.<\/h2>/);
-  assert.match(html, /£97 \/ €114/);
+  assert.match(html, /£97/);
+  assert.doesNotMatch(html, /€|\\bEUR\\b/);
   assert.match(html, /href="\/foundation\/"/);
   assert.match(html, /href="\/start-free\/"/);
   for (const key of ["conversion.foundation.eyebrow", "conversion.foundation.heading", "conversion.foundation.body", "conversion.foundation.qualification", "conversion.foundation.cta", "conversion.foundation.secondary"]) assert.match(html, new RegExp(`data-i18n="${key}"`));
