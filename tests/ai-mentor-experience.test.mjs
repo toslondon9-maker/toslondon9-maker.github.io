@@ -258,3 +258,14 @@ test("Resources and the Master Key page link directly to the AI Mentor experienc
   assert.match(resources, /href="\/ai-mentors\/"/);
   assert.doesNotMatch(curriculum, /href="\/ai-mentors\/"/);
 });
+
+
+test("AI Mentor text remains readable in dark mode, including hero links, controls and chat messages", () => {
+  const css = readFileSync(new URL("../assets/platform.css", import.meta.url), "utf8");
+
+  assert.match(css, /html\[data-theme="dark"\] \.aiMentorPage \{[^}]*color:\s*#F7F3EA/s);
+  assert.match(css, /html\[data-theme="dark"\] \.aiMentorPage :is\(h1,h2,h3,h4,h5,h6,p,li,label,summary,strong,span,small,pre,blockquote,figcaption\) \{[^}]*color:\s*#F7F3EA/s);
+  assert.match(css, /html\[data-theme="dark"\] \.aiMentorPage \.aiMentorHero__layout \.aiMentorHero__quietCta[\s\S]*?color:\s*#FFFFFF !important/);
+  assert.match(css, /html\[data-theme="dark"\] \.aiMentorPage \.aiMentorChoice,\s*html\[data-theme="dark"\] \.aiMentorPage \.aiMentorPurpose[\s\S]*?color:\s*#FFFFFF !important/);
+  assert.match(css, /html\[data-theme="dark"\] \.aiMentorPage \.aiMentorMessage--user[^{]*\{[^}]*color:\s*#FFFFFF/s);
+});
