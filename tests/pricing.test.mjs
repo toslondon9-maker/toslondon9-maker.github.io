@@ -111,7 +111,7 @@ test("published paid-offer pricing is GBP-only in English and Spanish", async ()
   }
   for (const value of Object.values(pricing)) {
     assert.ok(value.en.includes(value.gbp));
-    assert.ok(value.es.includes(value.gbp));
+    assert.ok(value.es.replace(/^Desde\s+/, "").includes(value.gbp));
   }
 });
 
