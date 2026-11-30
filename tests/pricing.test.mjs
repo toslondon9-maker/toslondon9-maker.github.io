@@ -60,7 +60,8 @@ test("public paid routes render every approved price in both languages and keep 
   assert.match(spanish, /Todos los precios se muestran en GBP/);
   assert.doesNotMatch(english, /approximately €|aproximadamente €/);
   assert.doesNotMatch(spanish, /approximately €|aproximadamente €/);
-  assert.match(english, /GBP is the payment currency/);
+  assert.doesNotMatch(english, /€|\\bEUR\\b/);
+  assert.doesNotMatch(spanish, /€|\\bEUR\\b/);
 });
 
 test("Foundation, homepage and FAQ use paired pricing while free and book pages stay unpriced", async () => {
