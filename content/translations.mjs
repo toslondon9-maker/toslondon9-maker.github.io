@@ -73,9 +73,9 @@ const translations = deepFreeze({
   "home.pains.2.practice": { en: "Practise holding attention on a single subject and deliberately bringing it back when it wanders.", es: "Practica mantener la atención en un solo tema y recuperarla deliberadamente cuando se distraiga." },
   "home.pains.2.impact": { en: "Notifications, demands and competing priorities pull your attention in every direction.", es: "Las notificaciones, las exigencias y las prioridades compiten por tu atención." },
   "home.pains.2.title": { en: "Scattered focus", es: "Falta de concentración" },
-  "home.pains.1.practice": { en: "The MKS introduces stillness and concentration exercises to help you observe thoughts and return to one chosen idea.", es: "El MKS propone ejercicios de quietud y concentración para observar tus pensamientos y volver a una idea elegida." },
-  "home.pains.1.impact": { en: "You replay conversations, analyse every possibility and struggle to make a decision.", es: "Repasas conversaciones, analizas todas las posibilidades y te cuesta decidir." },
-  "home.pains.1.title": { en: "Overthinking", es: "Pensar demasiado" },
+  "home.pains.1.practice": { en: "The MKS gives you a progressive structure for directing attention, repeating purposeful exercises and turning a chosen aim into consistent action.", es: "El MKS te ofrece una estructura progresiva para dirigir la atención, repetir ejercicios con propósito y convertir un objetivo elegido en una acción constante." },
+  "home.pains.1.impact": { en: "You set meaningful goals, but competing priorities and inconsistent routines make it difficult to turn intentions into steady progress.", es: "Te marcas objetivos importantes, pero las prioridades que compiten entre sí y las rutinas irregulares dificultan avanzar de forma constante." },
+  "home.pains.1.title": { en: "Difficulty following through", es: "Dificultad para mantener el compromiso" },
   "home.pains.note": { en: "Inspired by Charles F. Haanel's Master Key System. This is educational coaching, not therapy or a promise of specific results.", es: "Inspirado en el Master Key System de Charles F. Haanel. Es coaching educativo, no terapia ni una promesa de resultados concretos." },
   "home.pains.cta": { en: "TRY THE FREE 7-DAY EXPERIENCE", es: "PRUEBA LA EXPERIENCIA GRATUITA DE 7 DÍAS" },
   "home.pains.close": { en: "You do not need to change everything at once. Start by understanding one pattern—and practising one new response.", es: "No necesitas cambiarlo todo de golpe. Empieza por comprender un patrón y practicar una nueva respuesta." },
@@ -606,8 +606,8 @@ const translations = deepFreeze({
   },
   "route.home.metaTitle": { en: "Unleash Your Power | Master Key System Coaching with Tariq", es: "Unleash Your Power | Coaching del Master Key System con Tariq" },
   "route.home.metaDescription": {
-    en: "Build focus, concentration and mental discipline through Master Key System coaching with Tariq Saddique. Try the free 7-day experience.",
-    es: "Desarrolla el enfoque, la concentración y la disciplina mental mediante el coaching del Master Key System con Tariq Saddique. Prueba la experiencia gratuita de 7 días.",
+    en: "Develop focus, follow-through and mental discipline through Master Key System coaching with Tariq Saddique. Try the free 7-day experience.",
+    es: "Desarrolla el enfoque, la constancia y la disciplina mental mediante el coaching del Master Key System con Tariq Saddique. Prueba la experiencia gratuita de 7 días.",
   },
   "route.home.heading": { en: "Master Key System Coaching for Focus, Clarity and Personal Growth", es: "Coaching del Master Key System para el enfoque, la claridad y el crecimiento personal" },
   "route.home.purpose": {
