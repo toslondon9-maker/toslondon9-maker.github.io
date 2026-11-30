@@ -24,8 +24,7 @@ concurrency:
 
 jobs:
   validate:
-    name: Build and test pull request
-    if: github.event_name == 'pull_request'
+    name: Build and test before deployment
     runs-on: ubuntu-latest
     steps:
       - name: Check out repository
@@ -54,6 +53,7 @@ jobs:
 
   deploy:
     name: Build and deploy GitHub Pages artifact
+    needs: validate
     if: github.event_name != 'pull_request'
     runs-on: ubuntu-latest
     environment:
@@ -96,15 +96,6 @@ jobs:
           echo "UYP_MASTER_KEY_HTML_BEGIN"
           cat insights/the-master-key-system-thought-concentration-law-of-attraction/index.html
           echo "UYP_MASTER_KEY_HTML_END"
-
-      - name: Run full automated test suite
-        id: tests
-        continue-on-error: true
-        run: node --test tests/*.test.mjs
-
-      - name: Verify deterministic production build
-        continue-on-error: true
-        run: node tools/build-site.mjs --check
 
       - name: Build clean production output
         run: |
