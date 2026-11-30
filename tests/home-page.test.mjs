@@ -36,7 +36,7 @@ test("homepage places five priority pain points between the hero and free experi
   const html = renderHome({ language: "en" });
   const pains = section(html, "pain-points");
   assert.ok(pains.length > 0);
-  for (const phrase of ["Scattered focus", "Inconsistent discipline", "Overthinking", "Self-doubt", "Repeating old patterns"]) assert.ok(pains.includes(phrase), phrase);
+  for (const phrase of ["Scattered focus", "Inconsistent discipline", "Difficulty following through", "Self-doubt", "Repeating old patterns"]) assert.ok(pains.includes(phrase), phrase);
   assert.equal((pains.match(/class="homePainPoints__card"/g) ?? []).length, 5);
   assert.ok(html.indexOf('data-home-section="pain-points"') < html.indexOf('data-home-section="free-experience"'));
   assert.match(pains, /TRY THE FREE 7-DAY EXPERIENCE/);
