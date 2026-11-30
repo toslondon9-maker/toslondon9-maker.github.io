@@ -10,7 +10,7 @@ test("SEO metadata connects problem-aware searches to the free lead magnet and c
   const free = startFreePage();
 
   assert.match(home.title, /Unleash Your Power \| Master Key System Coaching with Tariq/);
-  assert.match(home.description, /focus, concentration and mental discipline/i);
+  assert.match(home.description, /focus, follow-through and mental discipline/i);
   assert.match(coaching.title, /Master Key System Coaching/);
   assert.match(coaching.description, /24-week Master Key System coaching course/i);
   assert.match(free.title, /7 Days to Change the Way You Use Your Mind/);
