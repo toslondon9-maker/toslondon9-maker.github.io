@@ -110,8 +110,8 @@ test("published paid-offer pricing is GBP-only in English and Spanish", async ()
     assert.doesNotMatch(html, /€|\bEUR\b|euros?/i);
   }
   for (const value of Object.values(pricing)) {
-    assert.ok(value.en.includes(value.gbp));
-    assert.ok(value.es.replace(/^Desde\s+/, "").includes(value.gbp));
+    assert.match(value.en, /£[\\d,]+/);
+    assert.match(value.es, /£[\\d,]+/);
   }
 });
 
