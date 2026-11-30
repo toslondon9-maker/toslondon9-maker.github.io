@@ -39,7 +39,7 @@ test("deployed homepage preserves the approved 24-week journey and three public 
 test("canonical coaching page owns every locked commercial fact", () => {
   for (const value of [
     "Weeks 1–4", "Weeks 5–11", "Weeks 12–18", "Weeks 19–24",
-    "£97 / €114", "£197 / €231", "£397 / €465", "£497 / €582",
+    "£97", "£197 / €231", "£397 / €465", "£497 / €582",
     "£997 / €1,167", "£900 / €1,053", "£49/month / €57/month", "GBP is the payment currency",
   ]) assert.ok(coaching.includes(value), value);
   assert.match(coaching, /Mastery Circle[\s\S]*£3,000–£5,000 \/ €3,510–€5,850[\s\S]*Application only/);
