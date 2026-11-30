@@ -65,7 +65,8 @@ test("renderFoundationNextStep renders the gated Foundation route offer", () => 
   assert.match(html, /^<section[^>]+class="foundationNextStep"[^>]+aria-labelledby="foundation-next-heading"/);
   assert.match(html, /<p class="eyebrow" data-i18n="conversion.foundation.eyebrow">YOUR NEXT STEP<\/p>/);
   assert.match(html, /<h2 id="foundation-next-heading" data-i18n="conversion.foundation.heading">You completed 7 Days to Change the Way You Use Your Mind\.<\/h2>/);
-  assert.match(html, /£97 \/ €114/);
+  assert.match(html, /£97/);
+  assert.doesNotMatch(html, /€|\\bEUR\\b/);
   assert.match(html, /href="\/foundation\/"/);
   assert.match(html, /href="\/start-free\/"/);
   for (const key of ["conversion.foundation.eyebrow", "conversion.foundation.heading", "conversion.foundation.body", "conversion.foundation.qualification", "conversion.foundation.cta", "conversion.foundation.secondary"]) assert.match(html, new RegExp(`data-i18n="${key}"`));
