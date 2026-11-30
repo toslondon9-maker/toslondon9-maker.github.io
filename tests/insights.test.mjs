@@ -156,7 +156,7 @@ test("the life-rebuilt article preserves its supplied source, SEO metadata and f
   assert.equal(page.description, "After losing his business, falling into debt and facing serious illness, Tariq Saddique rebuilt his inner world through meditation and the Master Key System. Discover the story behind Unleash Your Power.");
   assert.match(page.body, /How I Rebuilt My Life from the Inside Out/);
   for (const heading of ["When life forced me to stop", "Inspiration opened the door", "Searching for the deeper source", "From reading to disciplined practice", "My internal compass changed", "A different quality of life", "Why I created Unleash Your Power with Tariq", "Your life may need a new direction—not a new identity"]) {
-    assert.match(page.body, new RegExp(heading.replace(/[.*+?^${}()|[\]\\]/g, "\\    assert.match(page.body, new RegExp(heading.replace(/[.*+?^${}()|[\\]\\]/g, "\\$&")));")));
+    assert.match(page.body, new RegExp(heading.replace(/[.*+?^\${}()|[\]\\]/g, "\\$&")));
   }
   assert.match(page.body, /href="\/start-free\/"/);
   assert.match(page.body, /unleashyourpowerwithtariq\.com\/start-free/);
