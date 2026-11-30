@@ -63,6 +63,15 @@ test("footer includes mission, primary routes, policies, language and copyright"
   assert.match(html, /© \d{4} Unleash Your Power/);
 });
 
+test("footer keeps Podcasts in navigation and removes the duplicate social-section link", () => {
+  for (const language of ["en", "es"]) {
+    const html = renderFooter({ language });
+    assert.equal((html.match(/href="\\/podcasts\\/"/g) ?? []).length, 1);
+    assert.match(html, /class="siteFooter__nav"[\\s\\S]*?href="\\/podcasts\\/"/);
+    assert.doesNotMatch(html, /siteFooter__podcasts/);
+  }
+});
+
 test("footer includes one accessible X social link in English and Spanish", () => {
   for (const language of ["en", "es"]) {
     const html = renderFooter({ language });
