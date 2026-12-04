@@ -17,7 +17,7 @@ const DAY_ONE_URL = START_FREE_DASHBOARD_URL + "day-1-see-whats-running-your-lif
 const WHATSAPP_BOOKING_URL = "https://wa.me/34611223345?text=" + encodeURIComponent("Hi Tariq, I’d like to book a free 15-minute call to discuss Unleash Your Power.");
 function json(body) { return ContentService.createTextOutput(JSON.stringify(body)).setMimeType(ContentService.MimeType.JSON); }
 function text(value) { return typeof value === "string" ? value.trim() : ""; }
-function sanitizeSpreadsheetValue(value) { const safe = String(value === undefined || value === null ? "" : value).trim(); return /^[=+\-@]/.test(safe) ? "'" + safe : safe; }
+function sanitizeSpreadsheetValue(value) { if (value === undefined || value === null || typeof value !== "string") return value === undefined || value === null ? "" : value; const safe = value.trim(); return /^[=+\-@]/.test(safe) ? "'" + safe : safe; }
 function normaliseLead(request) { return { submissionId: text(request.submissionId), submittedAtMs: Number(request.submittedAtMs), firstName: text(request.firstName), surname: text(request.surname), email: text(request.email).toLowerCase(), whatsapp: text(request.whatsapp).replace(/[\s()-]/g, ""), goal: text(request.goal), difficulty: text(request.difficulty), consent: request.consent === true, emailMarketing: request.emailMarketing === true, sourcePage: text(request.sourcePage), language: text(request.language), website: text(request.website), affiliate_code: text(request.affiliate_code) }; }
 function validLead(request, nowMs) {
   const lead = normaliseLead(request);
