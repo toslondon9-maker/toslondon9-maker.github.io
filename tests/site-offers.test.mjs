@@ -13,7 +13,7 @@ const coaching = await readFile(path.join(root, "coaching", "index.html"), "utf8
 test("deployed homepage uses the current bilingual Master Key coaching experience", () => {
   assert.match(home, /^<!doctype html>/i);
   assert.match(home, /<main class="home">/);
-  assert.match(home, /Master Key System Coaching for Focus, Clarity and Personal Growth/);
+  assert.match(home, /Master Key System Coaching for Focus, Follow-Through and Achievement/);
   assert.match(home, /START YOUR 7 DAYS/);
   assert.match(home, /EXPLORE THE METHOD/);
   assert.match(home, /data-home-section="free-experience"/);
