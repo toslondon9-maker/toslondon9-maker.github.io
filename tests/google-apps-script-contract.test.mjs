@@ -136,7 +136,7 @@ test("Spanish registration receives a complete Spanish welcome with Day 1, dashb
   assert.equal(welcome[1], "Bienvenido: tu experiencia gratuita de 7 días");
   assert.match(welcome[2], /Hola Ada/);
   assert.match(welcome[2], /Tu registro se ha completado/);
-  assert.match(welcome[2], /Empieza el Día 1/);
+  assert.match(welcome[2], /Día 1:/);
   assert.match(welcome[2], new RegExp(dashboardUrl));
   assert.match(welcome[2], new RegExp(bookingUrl.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")));
   assert.match(welcome[3].htmlBody, /Habla con Tariq por WhatsApp/i);
