@@ -10396,3 +10396,43 @@ html[data-theme="dark"] .aiMentorPage .aiMentorPrompt h2 {
 html[data-theme="dark"] .aiMentorPage .aiMentorClosing h2 {
   color: #FFFFFF;
 }
+
+
+/* Final responsive header guard: full navigation on wide screens, compact menu below 1440px. */
+@media (min-width: 1440px) {
+  .siteHeader, .site-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+  }
+  .siteHeader > .brand, .site-header > .brand {
+    flex: 1 1 520px;
+    min-width: 0;
+    max-width: 520px;
+  }
+  .siteHeader__actions {
+    display: flex;
+    flex: 0 0 auto;
+    margin-left: auto;
+  }
+  .siteHeader__actions > .siteNav { flex: 0 0 auto; }
+  .siteHeader .brand__wordmark, .site-header .brand__wordmark {
+    min-width: 0;
+    max-width: 100%;
+  }
+  @media (max-width: 1439px) {
+    .siteHeader, .site-header { width: 100vw; max-width: 100vw; }
+    .siteHeader__actions { width: 48px; }
+    .siteHeader__actions > .siteNav { display: none !important; }
+    .siteHeader .mobileNav, .site-header .mobileNav { display: block !important; width: 48px; }
+    .siteHeader .brand__wordmark, .site-header .brand__wordmark { min-width: 0; max-width: 100%; }
+  }
+}
+@media (max-width: 1439px) {
+  .siteHeader__actions > .siteNav,
+  .siteHeader__actions > .languageSwitch--header { display: none !important; }
+  .siteHeader .mobileNav, .site-header .mobileNav { display: block !important; }
+  .siteHeader .mobileNav__toggle, .site-header .mobileNav__toggle { display: grid !important; }
+  .siteHeader .brand__wordmark, .site-header .brand__wordmark { min-width: 0 !important; max-width: 100% !important; }
+}
