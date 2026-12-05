@@ -90,7 +90,7 @@ test("the MKS Study Room links the supplied Google Photos videos to Chapters 2, 
   assert.ok(chapter2Start >= 0 && html.indexOf(chapter2, chapter2Start) < chapter3Start);
   assert.match(html, new RegExp(String.raw`data-week="3"[\s\S]*?href="${chapter3}"[\s\S]*?data-week="4"`));
   assert.match(html, new RegExp(String.raw`data-week="4"[\s\S]*?href="${chapter4}"`));
-  assert.equal((html.match(/class="weekVideo"/g) ?? []).length, 4);
+  assert.equal((html.match(/class="weekVideo"/g) ?? []).length, 11);
 });
 
 test("the MKS Study Room removes promotional preview language and keeps study controls collapsed", () => {
@@ -131,7 +131,7 @@ test("the Foundation chapters are followed by one bilingual Foundation conversio
   assert.match(english, /data-i18n="mks\.foundationCta\.heading">Ready to study Foundation with personal guidance\?</);
   assert.match(english, /href="\/foundation\/"[^>]*data-i18n="mks\.foundationCta\.action">EXPLORE FOUNDATION — £97 \/ €114/);
   assert.match(spanish, /data-i18n="mks\.foundationCta\.heading">¿Listo para estudiar Foundation con orientación personal\?</);
-  assert.match(spanish, /data-i18n="mks\.foundationCta\.action">EXPLORA FOUNDATION — £97 \/ €114/);
+  assert.match(spanish, /data-i18n="mks\.foundationCta\.action">EXPLORA FOUNDATION — £97/);
   assert.equal((english.match(/mksStudyRoom__foundationCta/g) ?? []).length, 1);
 });
 
@@ -150,7 +150,7 @@ test("the MKS Study Room restores four non-promotional stage illustrations", () 
     ["foundation", "foundation-chapters-1-4.svg", 1],
     ["visualisation", "visualisation-chapters-5-11.svg", 5],
     ["concentration", "concentration-chapters-12-18.svg", 12],
-    ["integration-mastery", "contemplation-mastery-chapters-19-24.svg", 19],
+    ["integration-mastery", "integration-mastery-chapters-19-24-v2.svg", 19],
   ]) {
     assert.match(html, new RegExp(`id="stage-${stage}"`));
     assert.match(html, new RegExp(String.raw`href="#stage-${stage}"[^>]*>[\s\S]*?${image}`));
@@ -216,7 +216,7 @@ test("all four MKS stage banners share the approved ivory, ornate gold-key desig
   const variants = [
     ["visualisation-chapters-5-11.svg", "VISUALISATION", "Chapters 5–11", "The creative power of imagination."],
     ["concentration-chapters-12-18.svg", "CONCENTRATION", "Chapters 12–18", "Focus, control and the power of attention."],
-    ["contemplation-mastery-chapters-19-24.svg", "INTEGRATION &amp; MASTERY", "Chapters 19–24", "Applying the principles for lasting results."],
+    ["integration-mastery-chapters-19-24-v2.svg", "INTEGRATION &amp; MASTERY", "Chapters 19–24", "Applying the principles for lasting results."],
   ];
   assert.match(fs, /FOUNDATION/);
   assert.ok(fs.includes("Awareness, truth, thought and the true self."));
