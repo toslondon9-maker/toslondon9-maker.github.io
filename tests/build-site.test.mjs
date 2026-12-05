@@ -76,6 +76,7 @@ test("buildSite writes the canonical route tree deterministically", async () => 
       "complete-journey/index.html",
       "coaching/index.html",
       "about-tariq/index.html",
+      "podcasts/index.html",
       "inner-circle/index.html",
       "resources/index.html",
       "resources/study-questions/index.html",
@@ -279,7 +280,7 @@ test("every public route builds with unique metadata, bilingual copy hooks, and 
         continue;
       }
 
-      assert.match(page, /<title data-i18n="(?:route|foundation|studyQuestions|insights\.[^"]+)\.[^"]+">/);
+      assert.match(page, /<title data-i18n="(?:route|foundation|studyQuestions|insights|podcasts)\.[^"]+">/);
       assert.match(page, /<meta name="description"[^>]+data-i18n="(?:route|foundation|studyQuestions|insights\.[^"]+)\.[^"]+">/);
 
       if (globalPageFiles[index] === "start-free/index.html") {
