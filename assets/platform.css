@@ -10430,6 +10430,9 @@ html[data-theme="dark"] .aiMentorPage .aiMentorClosing h2 {
   }
 }
 @media (max-width: 1439px) {
+  .siteHeader, .site-header { width: 100vw; max-width: 100vw; }
+  .siteHeader__actions { width: 48px; }
+  .siteHeader .mobileNav, .site-header .mobileNav { width: 48px; }
   .siteHeader__actions > .siteNav,
   .siteHeader__actions > .languageSwitch--header { display: none !important; }
   .siteHeader .mobileNav, .site-header .mobileNav { display: block !important; }
