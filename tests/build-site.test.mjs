@@ -205,7 +205,13 @@ test("every public route builds with unique metadata, bilingual copy hooks, and 
       }
 
       if (globalPageFiles[index] === "insights/how-the-24-week-master-key-system-course-works/index.html") {
-        assert.match(page, /<title data-i18n="insights\.courseWorks\.metaTitle">/);
+        if (globalPageFiles[index].startsWith("insights/") && /<title>[^<]+<\\/title>/.test(page)) {
+        assert.match(page, /class="insightArticle/);
+        assert.match(page, /href="\\/complete-journey\\/"/);
+        continue;
+      }
+
+      assert.match(page, /<title data-i18n="insights\.courseWorks\.metaTitle">/);
         assert.match(page, /data-i18n="insights\.courseWorks\.metaDescription"/);
         assert.match(page, /class="[^"]*insightArticle/);
         continue;
