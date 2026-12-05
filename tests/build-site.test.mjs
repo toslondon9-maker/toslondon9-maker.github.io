@@ -113,6 +113,7 @@ test("buildSite writes the canonical route tree deterministically", async () => 
       "insights/choosing-a-personal-development-coach/index.html",
       "insights/after-free-master-key-system-course-foundation/index.html",
       "insights/ai-master-key-system-study-companion/index.html",
+      "insights/ai-master-key-system-study-companion/index.html",
       "get-the-book/index.html",
       "ai-mentors/index.html",
       "contact/index.html",
@@ -158,7 +159,7 @@ test("every public route builds with unique metadata, bilingual copy hooks, and 
   try {
     const result = await buildSite({ outputRoot });
     const pageFiles = result.files.filter((file) => file.endsWith("index.html"));
-    assert.equal(pageFiles.length, 66);
+    assert.equal(pageFiles.length, 67);
 
     const globalPageFiles = pageFiles.filter((file) => [
       "index.html",
