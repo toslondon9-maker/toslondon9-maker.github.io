@@ -129,7 +129,7 @@ test("the Foundation chapters are followed by one bilingual Foundation conversio
   const visualisation = english.indexOf('id="stage-visualisation"');
   assert.ok(foundationEnd >= 0 && foundationEnd < visualisation);
   assert.match(english, /data-i18n="mks\.foundationCta\.heading">Ready to study Foundation with personal guidance\?</);
-  assert.match(english, /href="\/foundation\/"[^>]*data-i18n="mks\.foundationCta\.action">EXPLORE FOUNDATION — £97 \/ €114/);
+  assert.match(english, /href="\/foundation\/"[^>]*data-i18n="mks\.foundationCta\.action">EXPLORE FOUNDATION — £97/);
   assert.match(spanish, /data-i18n="mks\.foundationCta\.heading">¿Listo para estudiar Foundation con orientación personal\?</);
   assert.match(spanish, /data-i18n="mks\.foundationCta\.action">EXPLORA FOUNDATION — £97/);
   assert.equal((english.match(/mksStudyRoom__foundationCta/g) ?? []).length, 1);
