@@ -9,6 +9,8 @@ on:
       - "content/**"
       - "src/**"
       - "tools/**"
+      - "integrations/**/*.gs"
+      - "integrations/**/*.js"
       - "tests/**"
       - ".github/workflows/**"
   push:
@@ -39,7 +41,6 @@ jobs:
         run: node tools/build-site.mjs --write-public
 
       - name: Run affiliate regression tests
-        if: github.head_ref == 'fix/affiliate-success-confirmation'
         run: node --test tests/lead-capture-worker.test.mjs tests/referral-page.test.mjs
 
       - name: Run full automated test suite
@@ -83,7 +84,8 @@ jobs:
           # GitHub Pages is configured to publish the repository branch using Jekyll.
           # Commit the generated static HTML as well as the PDF so the live branch
           # deployment receives the same pages that passed the deterministic build.
-          git add -A -- '*.html' 'insights/**' 'referral/**' sitemap.xml CNAME downloads/master-key-system-24-week-deep-dive.pdf
+          git add downloads/master-key-system-24-week-deep-dive.pdf
+          git add -A -- '*.html' 'insights/**' 'referral/**' sitemap.xml CNAME
           if git diff --cached --quiet; then
             echo "Generated static pages and Master Key article PDF are already published."
           else

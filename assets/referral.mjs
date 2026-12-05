@@ -1,5 +1,6 @@
 export const invitation = "I thought you might be interested in Unleash Your Power — a practical way to explore focus, thought and personal development through a free 7-Day Experience. No pressure — just take a look if it speaks to you.";
 export const startFreeUrl = "https://unleashyourpowerwithtariq.com/start-free/";
+export const supportEmail = "tariq@unleashyourpowerwithtariq.com";
 export function sanitiseAffiliateCode(value) { return String(value ?? "").trim().replace(/\s+/g, "-").replace(/[^a-zA-Z0-9_-]/g, "").toLowerCase().slice(0, 40); }
 export function buildAffiliateLink(code) { const safe = sanitiseAffiliateCode(code); return safe ? `${startFreeUrl}?ref=${encodeURIComponent(safe)}` : startFreeUrl; }
 export async function copyAffiliateLink(url, navigatorObject = globalThis.navigator) { if (!navigatorObject?.clipboard?.writeText) return false; try { await navigatorObject.clipboard.writeText(url); return true; } catch { return false; } }
@@ -78,7 +79,7 @@ function initReferral() {
     };
     const endpoint = application.dataset.affiliateEndpoint;
     if (!endpoint || !/^https:\/\/[^/?#]+\/affiliate$/.test(endpoint)) {
-      if (status) status.textContent = "Applications are temporarily unavailable. Please contact Tariq directly.";
+      if (status) status.textContent = "Applications are temporarily unavailable. Please contact Tariq directly at " + supportEmail + ".";
       return;
     }
     submit.disabled = true; submit.textContent = "SUBMITTING APPLICATION…";

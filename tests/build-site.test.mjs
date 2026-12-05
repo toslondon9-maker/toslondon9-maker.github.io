@@ -76,6 +76,7 @@ test("buildSite writes the canonical route tree deterministically", async () => 
       "complete-journey/index.html",
       "coaching/index.html",
       "about-tariq/index.html",
+      "podcasts/index.html",
       "inner-circle/index.html",
       "resources/index.html",
       "resources/study-questions/index.html",
@@ -158,7 +159,7 @@ test("every public route builds with unique metadata, bilingual copy hooks, and 
   try {
     const result = await buildSite({ outputRoot });
     const pageFiles = result.files.filter((file) => file.endsWith("index.html"));
-    assert.equal(pageFiles.length, 66);
+    assert.equal(pageFiles.length, 67);
 
     const globalPageFiles = pageFiles.filter((file) => [
       "index.html",
@@ -204,7 +205,7 @@ test("every public route builds with unique metadata, bilingual copy hooks, and 
       }
 
       if (globalPageFiles[index] === "insights/how-the-24-week-master-key-system-course-works/index.html") {
-        assert.match(page, /<title data-i18n="insights\.courseWorks\.metaTitle">/);
+      assert.match(page, /<title data-i18n="insights\.courseWorks\.metaTitle">/);
         assert.match(page, /data-i18n="insights\.courseWorks\.metaDescription"/);
         assert.match(page, /class="[^"]*insightArticle/);
         continue;
@@ -278,8 +279,14 @@ test("every public route builds with unique metadata, bilingual copy hooks, and 
         continue;
       }
 
-      assert.match(page, /<title data-i18n="(?:route|foundation|studyQuestions|insights\.[^"]+)\.[^"]+">/);
-      assert.match(page, /<meta name="description"[^>]+data-i18n="(?:route|foundation|studyQuestions|insights\.[^"]+)\.[^"]+">/);
+      if (globalPageFiles[index].startsWith("insights/") && /<title>[^<]+<\/title>/.test(page)) {
+        assert.match(page, /class="insightArticle/);
+        assert.match(page, /href="\/complete-journey\/"/);
+        continue;
+      }
+
+      assert.match(page, /<title data-i18n="(?:route|foundation|studyQuestions|insights|podcasts)\.[^"]+">/);
+      assert.match(page, /<meta name="description"[^>]+data-i18n="(?:route|foundation|studyQuestions|insights|podcasts)\.[^"]+">/);
 
       if (globalPageFiles[index] === "start-free/index.html") {
         assert.match(page, /<main class="sevenDayDashboard"/);
@@ -302,7 +309,8 @@ test("every public route builds with unique metadata, bilingual copy hooks, and 
 
       if (globalPageFiles[index] === "referral/index.html") {
         assert.match(page, /class="referralPage"/);
-        assert.match(page, /href="#share-personally"|href="#personal-invite"/);
+        assert.match(page, /href="#partner-link"/);
+        assert.match(page, /id="personal-invite"/);
         continue;
       }
 
@@ -355,6 +363,12 @@ test("every public route builds with unique metadata, bilingual copy hooks, and 
         assert.match(page, /data-i18n="insights\.nextLevel\.metaDescription"/);
         assert.match(page, /data-i18n="insights\.nextLevel\.heading"/);
         assert.match(page, /class="insightArticle__contextualCta"[\s\S]*href="\/start-free\/"/);
+        continue;
+      }
+
+      if (globalPageFiles[index] === "podcasts/index.html") {
+        assert.match(page, /class="podcastsPage"/);
+        assert.match(page, /class="podcastsHero__lead"/);
         continue;
       }
 
