@@ -139,7 +139,7 @@ test("Spanish registration receives a complete Spanish welcome with Day 1, dashb
   assert.match(welcome[2], /Empieza el Día 1/);
   assert.match(welcome[2], new RegExp(dashboardUrl));
   assert.match(welcome[2], new RegExp(bookingUrl.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")));
-  assert.match(welcome[3].htmlBody, /habla con Tariq por WhatsApp/i);
+  assert.match(welcome[3].htmlBody, /Habla con Tariq por WhatsApp/i);
   assert.doesNotMatch(`${welcome[1]} ${welcome[2]} ${welcome[3].htmlBody}`, /\b(?:leadCapture|phase2|route|sequence)\.[A-Za-z]/);
 });
 
