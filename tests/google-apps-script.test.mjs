@@ -60,7 +60,7 @@ test("immediate service welcome remains available while non-marketing leads rece
 
   assert.deepEqual(app.submit(sampleLead()), { ok: true, stored: true, notification: "sent" });
   assert.equal(app.sentEmails.length, 2, "notification and immediate service welcome are sent");
-  assert.equal(app.sentEmails[1][1], "Welcome to your Free 7-Day Experience");
+  assert.equal(app.sentEmails[1][1], "Welcome — your Free 7-Day Experience starts here");
   app.runSequence(new Date("2026-09-05T09:00:00+02:00"));
 
   assert.equal(app.sentEmails.length, 2);
