@@ -85,7 +85,7 @@ test("Apps Script receiver stores explicit marketing choice and idempotently ded
   const app = receiver({ sequenceMode: "live" });
   assert.deepEqual(app.submit(lead()), { ok: true, stored: true, notification: "sent" });
   assert.equal(app.rows.length, 2);
-  assert.equal(app.rows[1].includes("false"), true);
+  assert.equal(app.rows[1][9], false);
   const duplicate = app.submit(lead({ submissionId: "4d5e99a1-8280-4e41-89ac-4e2e051569d2", email: "ada@example.test", whatsapp: "+34611223345" }));
   assert.deepEqual(duplicate, { ok: true, stored: true, notification: "sent" });
   assert.equal(app.rows.length, 2);
@@ -118,7 +118,7 @@ test("new lead is saved before one personalised welcome email is sent", () => {
   assert.equal(app.sentEmails.length, 2);
   const welcome = app.sentEmails[1];
   assert.equal(welcome[0], "ADA@example.test".toLowerCase());
-  assert.equal(welcome[1], "Welcome to your Free 7-Day Experience");
+  assert.equal(welcome[1], "Welcome — your Free 7-Day Experience starts here");
   assert.match(welcome[2], /Hi Ada/);
   assert.match(welcome[2], /day-1-see-whats-running-your-life/);
   assert.match(welcome[2], new RegExp(dashboardUrl));
@@ -133,7 +133,7 @@ test("Spanish registration receives a complete Spanish welcome with Day 1, dashb
   app.submit(lead({ language: "es" }));
   const welcome = app.sentEmails[1];
 
-  assert.equal(welcome[1], "Bienvenido a tu experiencia gratuita de 7 días");
+  assert.equal(welcome[1], "Bienvenido: tu experiencia gratuita de 7 días");
   assert.match(welcome[2], /Hola Ada/);
   assert.match(welcome[2], /Tu registro se ha completado/);
   assert.match(welcome[2], /Empieza el Día 1/);
@@ -183,7 +183,7 @@ test("sequence does not send before the Day 1 welcome is marked sent", () => {
   app.submit(lead({ emailMarketing: true }));
   app.runSequence(new Date("2026-09-05T09:00:00+02:00"));
   assert.equal(app.sentEmails.length, 0);
-  assert.equal(app.rows[1][20], "0");
+  assert.equal(app.rows[1][20], 0);
 });
 
 test("failed sequence email records failure and retries the same day later", () => {
