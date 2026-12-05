@@ -9,6 +9,8 @@ on:
       - "content/**"
       - "src/**"
       - "tools/**"
+      - "integrations/**/*.gs"
+      - "integrations/**/*.js"
       - "tests/**"
       - ".github/workflows/**"
   push:
