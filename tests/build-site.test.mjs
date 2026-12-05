@@ -205,12 +205,6 @@ test("every public route builds with unique metadata, bilingual copy hooks, and 
       }
 
       if (globalPageFiles[index] === "insights/how-the-24-week-master-key-system-course-works/index.html") {
-        if (globalPageFiles[index].startsWith("insights/") && /<title>[^<]+<\\/title>/.test(page)) {
-        assert.match(page, /class="insightArticle/);
-        assert.match(page, /href="\\/complete-journey\\/"/);
-        continue;
-      }
-
       assert.match(page, /<title data-i18n="insights\.courseWorks\.metaTitle">/);
         assert.match(page, /data-i18n="insights\.courseWorks\.metaDescription"/);
         assert.match(page, /class="[^"]*insightArticle/);
@@ -282,6 +276,12 @@ test("every public route builds with unique metadata, bilingual copy hooks, and 
         assert.match(page, /data-i18n="insights\.foundationRestart\.metaDescription"/);
         assert.match(page, /"datePublished":"2026-10-02"/);
         assert.match(page, /href="https:\/\/unleashyourpowerwithtariq\.com\/foundation\//);
+        continue;
+      }
+
+      if (globalPageFiles[index].startsWith("insights/") && /<title>[^<]+<\/title>/.test(page)) {
+        assert.match(page, /class="insightArticle/);
+        assert.match(page, /href="\/complete-journey\/"/);
         continue;
       }
 
