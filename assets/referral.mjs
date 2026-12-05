@@ -79,7 +79,7 @@ function initReferral() {
     };
     const endpoint = application.dataset.affiliateEndpoint;
     if (!endpoint || !/^https:\/\/[^/?#]+\/affiliate$/.test(endpoint)) {
-      if (status) status.textContent = "Applications are temporarily unavailable. Please contact Tariq directly at ${supportEmail}.";
+      if (status) status.textContent = "Applications are temporarily unavailable. Please contact Tariq directly at " + supportEmail + ".;
       return;
     }
     submit.disabled = true; submit.textContent = "SUBMITTING APPLICATION…";
