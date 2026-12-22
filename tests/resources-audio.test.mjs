@@ -10,7 +10,7 @@ const affirmationsUrl = "https://media.unleashyourpowerwithtariq.com/affirmation
 
 test("main Resources keeps LISTEN as a compact link card without audio players", () => {
   const page = resourcesPage();
-  assert.match(page.body, /<h2>LISTEN<\/h2>/);
+  assert.match(page.body, /<h2 id="resources-group-listen" data-i18n="resources\\.group\\.listen\\.title">LISTEN<\\/h2>/);
   assert.match(page.body, new RegExp(`href="${siteData.routes.resourcesAudio}"[^>]*>Use the guided daily practice`));
   assert.doesNotMatch(page.body, /<audio controls/);
   assert.doesNotMatch(page.body, /youtube\.com\/watch\?v=/);
