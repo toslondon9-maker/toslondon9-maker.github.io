@@ -544,6 +544,11 @@ main > article {
   text-decoration-thickness: 2px;
 }
 
+/* Links inside dark sections need the same light text contrast as the section copy. */
+.section--night .button--text {
+  color: var(--cream);
+}
+
 .tabs {
   display: flex;
   gap: 0.5rem;
