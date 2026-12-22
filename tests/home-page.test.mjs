@@ -25,6 +25,15 @@ test("homepage renders the current coaching headline, hero artwork and primary f
   assert.equal((html.match(/<h1[ >]/g) ?? []).length, 1);
 });
 
+test("homepage gives the free seven-day experience one clear primary hero action", () => {
+  const html = renderHome({ language: "en" });
+  const hero = section(html, "hero");
+  assert.match(hero, /data-i18n="route\.home\.action">START YOUR 7 DAYS/);
+  assert.doesNotMatch(hero, /home\.cta\.exploreJourney|EXPLORE THE METHOD|Tony Robbins/);
+  assert.match(hero, /A practical way to study your thinking/);
+  assert.equal((hero.match(/class="button--primary/g) ?? []).length, 1);
+});
+
 test("homepage follows the current concise section sequence", () => {
   const html = renderHome({ language: "en" });
   const sections = [...html.matchAll(/<section[^>]+data-home-section="([^"]+)"/g)].map((match) => match[1]);
