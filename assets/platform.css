@@ -10439,3 +10439,12 @@ html[data-theme="dark"] .aiMentorPage .aiMentorClosing h2 {
   .siteHeader .mobileNav__toggle, .site-header .mobileNav__toggle { display: grid !important; }
   .siteHeader .brand__wordmark, .site-header .brand__wordmark { min-width: 0 !important; max-width: 100% !important; }
 }
+
+
+.resourcesPage__quotesDisclosure { margin-top: 2rem; border: 1px solid rgba(190,148,73,.45); border-radius: 16px; background: rgba(255,255,255,.42); overflow: clip; }
+.resourcesPage__quotesDisclosure > summary { cursor: pointer; padding: 1.1rem 1.35rem; color: var(--navy, #10243b); font-weight: 650; list-style-position: inside; }
+.resourcesPage__quotesDisclosure[open] > summary { border-bottom: 1px solid rgba(190,148,73,.35); }
+.resourcesPage__quotesDisclosure > .resourcesQuoteExperience { margin-top: 0; }
+@media (max-width: 700px) {
+  .resourcesPage__quotesDisclosure > summary { padding: 1rem; }
+}
