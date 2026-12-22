@@ -97,7 +97,7 @@ function sequenceEmail(firstName, lesson, language) {
     const circleLabel = spanish ? "Conoce Mastery Circle y presenta tu solicitud" : "Explore Mastery Circle and apply";
     body += "\n\n" + congratulations + "\n\n" + whatsapp + "\n" + whatsappLabel + ":\n" + WHATSAPP_BOOKING_URL + "\n\n" + next + "\n" + foundationLabel + ":\n" + foundationUrl + "\n" + journeyLabel + ":\n" + journeyUrl + "\n\n" + noPressure + "\n" + caveat + "\n\n" + circle + "\n" + circleLabel + ":\n" + masteryUrl;
     html += "<p>" + congratulations + "</p><p>" + whatsapp + "</p><p><a href=\"" + WHATSAPP_BOOKING_URL + "\">" + whatsappLabel + "</a></p><p>" + next + "</p><p><a href=\"" + foundationUrl + "\">" + foundationLabel + "</a><br><a href=\"" + journeyUrl + "\">" + journeyLabel + "</a></p><p>" + noPressure + " " + caveat + "</p><p>" + circle + "</p><p><a href=\"" + masteryUrl + "\">" + circleLabel + "</a></p>";
-
+  }
   body += "\n\n" + signoff + ",\nTariq Saddique\nUnleash Your Power";
   html += "<p>" + signoff + ",<br>Tariq Saddique<br>Unleash Your Power</p>";
   return { body: body, html: html, subject: dayLabel + ": " + title };
