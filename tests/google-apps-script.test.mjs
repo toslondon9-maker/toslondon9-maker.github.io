@@ -93,7 +93,7 @@ test("opted-in seven-day sequence ends with an invitation to the existing Master
   const app = makeApp();
   app.submit(sampleLead({ emailMarketing: true }));
   for (const day of [5, 6, 7, 8, 9, 10]) {
-    app.runSequence(new Date(`2026-09-${day}T12:00:00Z`));
+    app.runSequence(Date.parse(`2026-09-${day}T12:00:00Z`));
   }
   const finalEmail = app.sentEmails[app.sentEmails.length - 1];
   assert.match(finalEmail[1], /Day 7 of 7/);
