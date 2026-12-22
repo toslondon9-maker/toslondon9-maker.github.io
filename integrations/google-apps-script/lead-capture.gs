@@ -82,6 +82,7 @@ function sequenceEmail(firstName, lesson, language) {
   if (lesson.day === 7) {
     const foundationUrl = "https://unleashyourpowerwithtariq.com/foundation/";
     const journeyUrl = "https://unleashyourpowerwithtariq.com/complete-journey/";
+    const masteryUrl = "https://unleashyourpowerwithtariq.com/coaching/#mastery-circle";
     const congratulations = spanish ? "Enhorabuena: has llegado al final de tu experiencia gratuita de 7 días." : "Congratulations — you have reached the end of your Free 7-Day Experience.";
     const next = spanish ? "Si quieres continuar, puedes explorar Foundation de cuatro semanas por £97 o conocer el recorrido completo de 24 semanas." : "If you would like to continue, you can explore the four-week Foundation stage for £97 or the complete 24-week journey.";
     const whatsapp = spanish ? "Si te ayudaría conversar, puedes reservar una conversación gratuita de 15 minutos por WhatsApp con Tariq." : "If a conversation would help, you can book a free 15-minute WhatsApp conversation with Tariq.";
@@ -90,8 +91,12 @@ function sequenceEmail(firstName, lesson, language) {
     const caveat = spanish ? "Los resultados dependen de tus circunstancias, participación y práctica constante." : "Outcomes depend on your circumstances, participation and consistent practice.";
     const foundationLabel = spanish ? "Continuar con Foundation (£97)" : "Continue with Foundation (£97)";
     const journeyLabel = spanish ? "Explorar el recorrido completo de 24 semanas" : "Explore the complete 24-week journey";
-    body += "\n\n" + congratulations + "\n\n" + whatsapp + "\n" + whatsappLabel + ":\n" + WHATSAPP_BOOKING_URL + "\n\n" + next + "\n" + foundationLabel + ":\n" + foundationUrl + "\n" + journeyLabel + ":\n" + journeyUrl + "\n\n" + noPressure + "\n" + caveat;
-    html += "<p>" + congratulations + "</p><p>" + whatsapp + "</p><p><a href=\"" + WHATSAPP_BOOKING_URL + "\">" + whatsappLabel + "</a></p><p>" + next + "</p><p><a href=\"" + foundationUrl + "\">" + foundationLabel + "</a><br><a href=\"" + journeyUrl + "\">" + journeyLabel + "</a></p><p>" + noPressure + " " + caveat + "</p>";
+    const circle = spanish
+      ? "Si prefieres estudiar en un grupo reducido, Mastery Circle ofrece diálogo más profundo, práctica en directo, reflexión y responsabilidad compartida. Está disponible mediante solicitud."
+      : "If you would prefer to study in a small group, Mastery Circle offers deeper discussion, live practice, reflection and peer accountability. It is available by application.";
+    const circleLabel = spanish ? "Conoce Mastery Circle y presenta tu solicitud" : "Explore Mastery Circle and apply";
+    body += "\n\n" + congratulations + "\n\n" + whatsapp + "\n" + whatsappLabel + ":\n" + WHATSAPP_BOOKING_URL + "\n\n" + next + "\n" + foundationLabel + ":\n" + foundationUrl + "\n" + journeyLabel + ":\n" + journeyUrl + "\n\n" + noPressure + "\n" + caveat + "\n\n" + circle + "\n" + circleLabel + ":\n" + masteryUrl;
+    html += "<p>" + congratulations + "</p><p>" + whatsapp + "</p><p><a href=\"" + WHATSAPP_BOOKING_URL + "\">" + whatsappLabel + "</a></p><p>" + next + "</p><p><a href=\"" + foundationUrl + "\">" + foundationLabel + "</a><br><a href=\"" + journeyUrl + "\">" + journeyLabel + "</a></p><p>" + noPressure + " " + caveat + "</p><p>" + circle + "</p><p><a href=\"" + masteryUrl + "\">" + circleLabel + "</a></p>";
   }
   body += "\n\n" + signoff + ",\nTariq Saddique\nUnleash Your Power";
   html += "<p>" + signoff + ",<br>Tariq Saddique<br>Unleash Your Power</p>";

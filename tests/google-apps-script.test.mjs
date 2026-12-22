@@ -51,7 +51,7 @@ function makeApp({ emailFailure = false, failAfter = null } = {}) {
   vm.runInNewContext(source, context);
   return {
     submit: (lead) => JSON.parse(context.doPost({ postData: { contents: JSON.stringify(lead) } }).text),
-    runSequence: (date) => context.sendDueSequenceEmails(date), rows, sentEmails, mailState,
+    runSequence: (date) => context.sendDueSequenceEmails(date), sequenceEmail: (lesson, language = "en") => context.sequenceEmail("Sample", lesson, language), rows, sentEmails, mailState,
   };
 }
 
@@ -87,4 +87,19 @@ test("eligible sequence messages progress one day, prevent duplicates, and recor
   assert.equal(app.sentEmails.length, 3, "one retry sends only the next due day once");
   assert.equal(app.rows[1][20], 2);
   assert.equal(app.rows[1][22], "sent");
+});
+
+test("day-seven follow-up email invites readers to the existing Mastery Circle", () => {
+  const app = makeApp();
+  const finalEmail = app.sequenceEmail({
+    day: 7, title: "Review and continue", titleEs: "Revisa y continúa",
+    message: "Review the practice and choose how you want to continue.",
+    messageEs: "Revisa la práctica y elige cómo quieres continuar.",
+    route: "/start-free/day-7/",
+  });
+  assert.match(finalEmail.subject, /Day 7 of 7/);
+  assert.match(finalEmail.body, /Mastery Circle/);
+  assert.match(finalEmail.body, /small group/);
+  assert.match(finalEmail.body, /coaching\/#mastery-circle/);
+  assert.match(finalEmail.body, /£97/);
 });

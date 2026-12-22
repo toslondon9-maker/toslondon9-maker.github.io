@@ -21,7 +21,7 @@ function cta(route, key, language, variant = "primary", extraClass = "") {
 }
 
 function bookingCta(language) {
-  return `<a class="button--secondary" href="${whatsappQuestionHref(siteData.contact.whatsapp)}" target="_blank" rel="noopener noreferrer" data-i18n="home.cta.whatsappQuestion">${escapeHtml(t("home.cta.whatsappQuestion", language))}</a>`;
+  return `<a class="button--text" href="${whatsappQuestionHref(siteData.contact.whatsapp)}" target="_blank" rel="noopener noreferrer" data-i18n="home.cta.whatsappQuestion">${escapeHtml(t("home.cta.whatsappQuestion", language))}</a>`;
 }
 
 function renderLifePowerAccordion(language) {
@@ -30,7 +30,7 @@ function renderLifePowerAccordion(language) {
 }
 
 function renderHero(language) {
-  return `<section class="homeHero" data-home-section="hero"><div class="homeHero__mobile"><div class="homeHero__mobileLanguage"><div class="languageSwitch languageSwitch--hero" role="group" aria-label="${escapeHtml(t("language.label", language))}" data-i18n-aria-label="language.label"><button type="button" data-language="en" aria-pressed="${language === "en"}">EN</button><span aria-hidden="true">|</span><button type="button" data-language="es" aria-pressed="${language === "es"}">ES</button></div></div></div><div class="homeHero__artwork"><img src="${homeContent.heroImage}" width="1536" height="1024" fetchpriority="high" decoding="async" alt="Tariq Saddique presenting the 24-week Unleash Your Power Master Key System coaching journey" data-i18n-alt="home.hero.artworkAlt"></div><div class="homeHero__mobileArtworkAction">${cta(siteData.routes.startFree, "route.home.action", language, "primary", "routeShell__action")}</div><div class="homeHero__copy">${copy("home.hero.eyebrow", language, "p", "eyebrow")}${copy("route.home.heading", language, "h1")}${copy("route.home.purpose", language, "h2", "homeHero__subheading")}${copy("home.hero.change", language, "p", "homeHero__change")}<div class="homeActions homeHero__actions">${cta(siteData.routes.startFree, "route.home.action", language, "primary", "routeShell__action")}${cta(siteData.routes.masterKeySystem, "home.cta.exploreJourney", language, "secondary")}</div><ul class="homeHero__proof" aria-label="${escapeHtml(t("home.hero.proofLabel", language))}" data-i18n-aria-label="home.hero.proofLabel"><li><strong>7</strong>${copy("home.hero.proofFree", language, "span")}</li><li><strong>24</strong>${copy("home.hero.proofWeeks", language, "span")}</li><li><strong>3</strong>${copy("home.hero.proofPerspectives", language, "span")}</li></ul>${copy("home.hero.microcopy", language, "p", "homeHero__microcopy")}</div></section>`;
+  return `<section class="homeHero" data-home-section="hero"><div class="homeHero__mobile"><div class="homeHero__mobileLanguage"><div class="languageSwitch languageSwitch--hero" role="group" aria-label="${escapeHtml(t("language.label", language))}" data-i18n-aria-label="language.label"><button type="button" data-language="en" aria-pressed="${language === "en"}">EN</button><span aria-hidden="true">|</span><button type="button" data-language="es" aria-pressed="${language === "es"}">ES</button></div></div></div><div class="homeHero__artwork"><img src="${homeContent.heroImage}" width="1536" height="1024" fetchpriority="high" decoding="async" alt="Tariq Saddique presenting the 24-week Unleash Your Power Master Key System coaching journey" data-i18n-alt="home.hero.artworkAlt"></div><div class="homeHero__mobileArtworkAction">${cta(siteData.routes.startFree, "route.home.action", language, "primary", "routeShell__action")}</div><div class="homeHero__copy">${copy("home.hero.eyebrow", language, "p", "eyebrow")}${copy("route.home.heading", language, "h1")}${copy("route.home.purpose", language, "h2", "homeHero__subheading")}${copy("home.hero.change", language, "p", "homeHero__change")}<div class="homeActions homeHero__actions">${cta(siteData.routes.startFree, "route.home.action", language, "primary", "routeShell__action")}</div><ul class="homeHero__proof" aria-label="${escapeHtml(t("home.hero.proofLabel", language))}" data-i18n-aria-label="home.hero.proofLabel"><li><strong>7</strong>${copy("home.hero.proofFree", language, "span")}</li><li><strong>24</strong>${copy("home.hero.proofWeeks", language, "span")}</li><li><strong>3</strong>${copy("home.hero.proofPerspectives", language, "span")}</li></ul>${copy("home.hero.microcopy", language, "p", "homeHero__microcopy")}</div></section>`;
 }
 
 function renderPainPoints(language) {
@@ -79,7 +79,7 @@ function renderWhyTariq(language) {
   return `<section class="homeSection homeWhyTariq" data-home-section="why-tariq"><div class="homeSection__inner homeWhyTariq__inner"><div>${copy("home.whyTariq.eyebrow", language, "p", "eyebrow")}${copy("home.whyTariq.title", language, "h2")}</div><div class="homeWhyTariq__copy">${visible}<details class="homeWhyTariq__details"><summary><span class="homeWhyTariq__readMore" data-i18n="home.whyTariq.readMore">${escapeHtml(t("home.whyTariq.readMore", language))}</span><span class="homeWhyTariq__readLess" data-i18n="home.whyTariq.readLess">${escapeHtml(t("home.whyTariq.readLess", language))}</span></summary>${hidden}</details><a class="button--text" href="${siteData.routes.aboutTariq}" data-i18n="home.whyTariq.cta">${escapeHtml(t("home.whyTariq.cta", language))}</a></div></div></section>`;
 }
 
-function renderTestimonials(language) {
+export function renderTestimonials(language) {
   const cards = homeContent.testimonials.map((testimonial, index) => {
     const paragraphs = testimonial.quoteParagraphs ?? [testimonial.quote];
     const firstParagraph = `<p class="homeTestimonials__quoteParagraph">${escapeHtml(paragraphs[0])}</p>`;
@@ -99,7 +99,7 @@ function renderOffers(language) {
 }
 
 function renderFinalCta(language) {
-  return `<section class="homeSection homeFinalCta section--night" data-home-section="final-cta"><div class="homeSection__inner homeFinalCta__inner">${copy("home.final.eyebrow", language, "p", "eyebrow")}${copy("home.final.title", language, "h2")}${copy("home.final.body", language, "p", "homeSection__intro")}<div class="homeActions">${cta(siteData.routes.startFree, "home.final.start", language)}${bookingCta(language)}${cta(siteData.routes.masterKeySystem, "home.final.method", language, "secondary")}</div></div></section>`;
+  return `<section class="homeSection homeFinalCta section--night" data-home-section="final-cta"><div class="homeSection__inner homeFinalCta__inner">${copy("home.final.eyebrow", language, "p", "eyebrow")}${copy("home.final.title", language, "h2")}${copy("home.final.body", language, "p", "homeSection__intro")}<div class="homeActions">${cta(siteData.routes.startFree, "home.final.start", language)}${bookingCta(language)}${cta(siteData.routes.masterKeySystem, "home.final.method", language, "text")}</div></div></section>`;
 }
 
 function renderNextStep(language) {

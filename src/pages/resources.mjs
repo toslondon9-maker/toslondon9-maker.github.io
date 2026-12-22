@@ -22,14 +22,52 @@ export function audioSection(language, { includeHeading = true } = {}) {
 }
 
 export function resourcesPage(data = siteData, language = "en") {
+  const link = (href, key, download = false) => `<a href="${esc(href)}" data-i18n="${key}"${download ? " download" : ""}>${esc(t(key, language))}</a>`;
   const groups = [
-    ["STUDY", "Master Key supporting material.", `<a href="${data.routes.resourcesStudyQuestions}" data-i18n="resources.studyQuestionsLink">${esc(t("resources.studyQuestionsLink", language))}</a><a href="${data.routes.masterKeySystem}">Explore the 24-week Master Key curriculum</a><a href="${data.routes.masterKeySystemOnlineCourse}">Read about the Master Key System online course</a><a href="${data.routes.mksLineage}">Explore the MKS Lineage</a><a href="${data.routes.getTheBook}">Get your Master Key System book</a>`],
-    ["PRACTISE", "Exercises and workbooks.", `<a href="/resources/mental-superpowers/">Discover Your 24 Mental Superpowers</a><a href="/resources/24-week-exercises/" data-i18n="resources.weeklyExercisesLink">${esc(t("resources.weeklyExercisesLink", language))}</a><a href="${data.routes.startFree}">Start 7 Days to Change the Way You Use Your Mind</a><a href="/downloads/seven-day-experience-workbook-en.pdf" download>Download the English workbook</a>`],
-    ["LISTEN", "Audio, meditation and focus material.", `<a href="${data.routes.resourcesAudio}">Use the guided daily practice</a>`, "resourcesPage__group--listen"],
-    ["REFLECT", "Reflection tools.", `<a href="${data.routes.masterKeySystem}">Reflect with the weekly questions</a><a href="/downloads/mks-end-result.pdf" download>Download the 24-Week End Result</a><p class="resourcesPage__quote">“All life and all power is from within.” <span>— Charles F. Haanel, <em>The Master Key System</em>, Part Five</span></p>`],
-    ["EXPLORE", "Supporting external resources.", `<a href="${data.routes.aiMentors}">Open the free AI Mentor prompt builder</a>`],
+    {
+      id: "study",
+      items: [
+        [data.routes.resourcesStudyQuestions, "resources.studyQuestionsLink"],
+        [data.routes.masterKeySystem, "resources.link.curriculum"],
+        [data.routes.masterKeySystemOnlineCourse, "resources.link.course"],
+        [data.routes.mksLineage, "resources.link.lineage"],
+        [data.routes.getTheBook, "resources.link.book"],
+      ],
+    },
+    {
+      id: "practise",
+      items: [
+        ["/resources/mental-superpowers/", "resources.link.superpowers"],
+        ["/resources/24-week-exercises/", "resources.weeklyExercisesLink"],
+        [data.routes.startFree, "resources.link.startFree"],
+        ["/downloads/seven-day-experience-workbook-en.pdf", "resources.link.workbook", true],
+      ],
+    },
+    {
+      id: "listen",
+      className: "resourcesPage__group--listen",
+      items: [[data.routes.resourcesAudio, "resources.link.audio"]],
+    },
+    {
+      id: "reflect",
+      items: [
+        [data.routes.masterKeySystem, "resources.link.reflect"],
+        ["/downloads/mks-end-result.pdf", "resources.link.endResult", true],
+      ],
+    },
+    {
+      id: "explore",
+      items: [[data.routes.aiMentors, "resources.link.aiMentor"]],
+    },
   ];
-  const cards = groups.map(([title, intro, links, className = ""]) => `<section class="resourcesPage__group${className ? ` ${className}` : ""}"><h2>${title}</h2><p>${intro}</p><div class="resourcesPage__links">${links}</div></section>`).join("");
+  const cards = groups.map(({ id, items, className = "" }) => {
+    const titleKey = `resources.group.${id}.title`;
+    const introKey = `resources.group.${id}.intro`;
+    const links = items.map(([href, key, download]) => link(href, key, download)).join("");
+    return `<section class="resourcesPage__group${className ? ` ${className}` : ""}" aria-labelledby="resources-group-${id}"><h2 id="resources-group-${id}" data-i18n="${titleKey}">${esc(t(titleKey, language))}</h2><p data-i18n="${introKey}">${esc(t(introKey, language))}</p><div class="resourcesPage__links">${links}</div></section>`;
+  }).join("");
   const earlyCta = `<aside class="resourcesPage__earlyCta" aria-label="${esc(t("resources.startPrompt", language))}"><p data-i18n="resources.startPrompt">${esc(t("resources.startPrompt", language))}</p><a class="button--primary" href="${data.routes.startFree}" data-i18n="resources.startCta">${esc(t("resources.startCta", language))}</a></aside>`;
-  return { route: data.routes.resources, language, title: t("route.resources.metaTitle", language), description: t("route.resources.metaDescription", language), titleKey: "route.resources.metaTitle", descriptionKey: "route.resources.metaDescription", body: `<main><article class="resourcesPage"><p class="eyebrow">UNLEASH YOUR POWER</p><h1>${esc(t("route.resources.heading", language))}</h1><p class="routeShell__purpose">${esc(t("route.resources.purpose", language))}</p>${earlyCta}<div class="resourcesPage__grid">${cards}</div>${renderHaanelQuoteExperience(data, language)}</article></main>`, scripts: ["/assets/resources-quotes.mjs"] };
+  const quote = `<p class="resourcesPage__quote">“All life and all power is from within.” <span>— Charles F. Haanel, <em>The Master Key System</em>, Part Five</span></p>`;
+  const quoteWall = `<details class="resourcesPage__quotesDisclosure"><summary data-i18n="resources.quotes.disclosure">${esc(t("resources.quotes.disclosure", language))}</summary>${renderHaanelQuoteExperience(data, language)}</details>`;
+  return { route: data.routes.resources, language, title: t("route.resources.metaTitle", language), description: t("route.resources.metaDescription", language), titleKey: "route.resources.metaTitle", descriptionKey: "route.resources.metaDescription", body: `<main><article class="resourcesPage"><p class="eyebrow">UNLEASH YOUR POWER</p><h1>${esc(t("route.resources.heading", language))}</h1><p class="routeShell__purpose">${esc(t("route.resources.purpose", language))}</p>${earlyCta}<div class="resourcesPage__grid">${cards}</div>${quote}${quoteWall}</article></main>`, scripts: ["/assets/resources-quotes.mjs"] };
 }
