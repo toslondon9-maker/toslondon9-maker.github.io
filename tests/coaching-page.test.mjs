@@ -44,6 +44,16 @@ test("coaching follows the concise Start Free to pricing journey", () => {
   assert.match(html.slice(finalStep), /href="\/start-free\/"/);
 });
 
+test("Work with me page makes fit, genuine feedback and the Mastery Circle easy to find", () => {
+  const html = renderCoaching({ language: "en", siteData });
+  assert.match(html, /<h1[^>]*data-i18n="route\.coaching\.heading">Master Key System Coaching with Tariq<\/h1>/);
+  assert.match(html, /Who coaching is for/);
+  assert.match(html, /Who this is not for/);
+  for (const name of ["Paul Best", "Sandra Mildebrath", "Carmen Amaya"]) assert.ok(html.includes(name), name);
+  assert.match(html, /id="mastery-circle"/);
+  assert.match(html, /href="\/start-free\/"[^>]*data-i18n="coaching\.hero\.startFree"/);
+});
+
 test("coaching keeps the canonical prices and every purchase destination", () => {
   const html = renderCoaching({ language: "en", siteData });
   for (const text of ["£97", "£197", "£397", "£497", "£997", "£900"]) assert.ok(html.includes(text), text);
