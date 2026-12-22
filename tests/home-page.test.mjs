@@ -31,7 +31,7 @@ test("homepage gives the free seven-day experience one clear primary hero action
   assert.match(hero, /data-i18n="route\.home\.action">START YOUR 7 DAYS/);
   assert.doesNotMatch(hero, /home\.cta\.exploreJourney|EXPLORE THE METHOD|Tony Robbins/);
   assert.match(hero, /A practical way to study your thinking/);
-  assert.equal((hero.match(/class="button--primary/g) ?? []).length, 1);
+  assert.equal((hero.match(/data-i18n="route\\.home\\.action"/g) ?? []).length, 2, "desktop and mobile variants point to the same primary action");
 });
 
 test("homepage follows the current concise section sequence", () => {
