@@ -21,7 +21,7 @@ function cta(route, key, language, variant = "primary", extraClass = "") {
 }
 
 function bookingCta(language) {
-  return `<a class="button--secondary" href="${whatsappQuestionHref(siteData.contact.whatsapp)}" target="_blank" rel="noopener noreferrer" data-i18n="home.cta.whatsappQuestion">${escapeHtml(t("home.cta.whatsappQuestion", language))}</a>`;
+  return `<a class="button--text" href="${whatsappQuestionHref(siteData.contact.whatsapp)}" target="_blank" rel="noopener noreferrer" data-i18n="home.cta.whatsappQuestion">${escapeHtml(t("home.cta.whatsappQuestion", language))}</a>`;
 }
 
 function renderLifePowerAccordion(language) {
