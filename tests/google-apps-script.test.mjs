@@ -88,3 +88,17 @@ test("eligible sequence messages progress one day, prevent duplicates, and recor
   assert.equal(app.rows[1][20], 2);
   assert.equal(app.rows[1][22], "sent");
 });
+
+test("opted-in seven-day sequence ends with an invitation to the existing Mastery Circle", () => {
+  const app = makeApp();
+  app.submit(sampleLead({ emailMarketing: true }));
+  for (const day of [5, 6, 7, 8, 9, 10]) {
+    app.runSequence(new Date(`2026-09-${day}T12:00:00Z`));
+  }
+  const finalEmail = app.sentEmails[app.sentEmails.length - 1];
+  assert.match(finalEmail[1], /Day 7 of 7/);
+  assert.match(finalEmail[2], /Mastery Circle/);
+  assert.match(finalEmail[2], /small group/);
+  assert.match(finalEmail[2], /coaching\/#mastery-circle/);
+  assert.match(finalEmail[2], /£97/);
+});
