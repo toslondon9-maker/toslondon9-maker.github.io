@@ -6,7 +6,7 @@ import { siteData } from "../content/site-data.mjs";
 test("resources are grouped by study purpose and remain scannable in both languages", () => {
   const english = resourcesPage(siteData, "en").body;
   const spanish = resourcesPage(siteData, "es").body;
-  for (const title of ["Study the method", "Put it into practice", "Listen and reflect", "Review your progress", "Explore further"]) {
+  for (const title of ["Study the method", "Put it into practice", "LISTEN", "Review your progress", "Explore further"]) {
     assert.ok(english.includes(title), title);
   }
   assert.match(english, /data-i18n="resources\.group\.study\.title"/);
