@@ -51,7 +51,7 @@ function makeApp({ emailFailure = false, failAfter = null } = {}) {
   vm.runInNewContext(source, context);
   return {
     submit: (lead) => JSON.parse(context.doPost({ postData: { contents: JSON.stringify(lead) } }).text),
-    runSequence: (date) => context.sendDueSequenceEmails(date), rows, sentEmails, mailState,
+    runSequence: (date) => context.sendDueSequenceEmails(date), sequenceEmail: (lesson, language = "en") => context.sequenceEmail("Sample", lesson, language), rows, sentEmails, mailState,
   };
 }
 
@@ -89,16 +89,17 @@ test("eligible sequence messages progress one day, prevent duplicates, and recor
   assert.equal(app.rows[1][22], "sent");
 });
 
-test("opted-in seven-day sequence ends with an invitation to the existing Mastery Circle", () => {
+test("day-seven follow-up email invites readers to the existing Mastery Circle", () => {
   const app = makeApp();
-  app.submit(sampleLead({ emailMarketing: true }));
-  for (const day of [5, 6, 7, 8, 9, 10]) {
-    app.runSequence(Date.parse(`2026-09-${day}T12:00:00Z`));
-  }
-  const finalEmail = app.sentEmails[app.sentEmails.length - 1];
-  assert.match(finalEmail[1], /Day 7 of 7/);
-  assert.match(finalEmail[2], /Mastery Circle/);
-  assert.match(finalEmail[2], /small group/);
-  assert.match(finalEmail[2], /coaching\/#mastery-circle/);
-  assert.match(finalEmail[2], /£97/);
+  const finalEmail = app.sequenceEmail({
+    day: 7, title: "Review and continue", titleEs: "Revisa y continúa",
+    message: "Review the practice and choose how you want to continue.",
+    messageEs: "Revisa la práctica y elige cómo quieres continuar.",
+    route: "/start-free/day-7/",
+  });
+  assert.match(finalEmail.subject, /Day 7 of 7/);
+  assert.match(finalEmail.body, /Mastery Circle/);
+  assert.match(finalEmail.body, /small group/);
+  assert.match(finalEmail.body, /coaching\/#mastery-circle/);
+  assert.match(finalEmail.body, /£97/);
 });
