@@ -163,3 +163,8 @@ test("homepage layout styles retain responsive safeguards", async () => {
   assert.match(css, /@media \(max-width:/);
   assert.match(css, /min-width:\s*0/);
 });
+
+test("homepage final CTA keeps text links readable on its dark background", async () => {
+  const css = await readFile("assets/platform.css", "utf8");
+  assert.match(css, /\.section--night\\s+\.button--text\\s*\\{[^}]*color:\\s*var\\(--cream\\)/s);
+});
