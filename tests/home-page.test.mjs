@@ -41,12 +41,12 @@ test("homepage follows the current concise section sequence", () => {
   assert.ok(sections.indexOf("insights") < sections.indexOf("final-cta"));
 });
 
-test("homepage places five priority pain points between the hero and free experience", () => {
+test("homepage presents all 15 pain points between the hero and free experience", () => {
   const html = renderHome({ language: "en" });
   const pains = section(html, "pain-points");
   assert.ok(pains.length > 0);
   for (const phrase of ["Scattered focus", "Inconsistent discipline", "Difficulty following through", "Self-doubt", "Repeating old patterns"]) assert.ok(pains.includes(phrase), phrase);
-  assert.equal((pains.match(/class="homePainPoints__card"/g) ?? []).length, 5);
+  assert.equal((pains.match(/class="homePainPoints__card"/g) ?? []).length, 15);
   assert.ok(html.indexOf('data-home-section="pain-points"') < html.indexOf('data-home-section="free-experience"'));
   assert.match(pains, /TRY THE FREE 7-DAY EXPERIENCE/);
   const spanish = section(renderHome({ language: "es" }), "pain-points");
