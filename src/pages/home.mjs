@@ -34,7 +34,7 @@ function renderHero(language) {
 }
 
 function renderPainPoints(language) {
-  const featuredPainPoints = [2, 11, 1, 4, 6];
+  const featuredPainPoints = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15];
   const cards = featuredPainPoints.map((number) => {
     const key = `home.pains.${number}`;
     const titleKey = `${key}.title`;
