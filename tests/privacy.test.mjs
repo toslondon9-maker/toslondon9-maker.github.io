@@ -19,3 +19,10 @@ test("privacy copy documents consent-gated anonymous Phase 2 analytics", () => {
   assert.match(page, /Referral codes are not sent to Google Analytics either/i);
   assert.match(page, /decline, withdraw or change your choice/i);
 });
+
+test("privacy copy accurately describes PayPal-hosted programme checkout", () => {
+  const page = routeRenderers[siteData.routes.privacy](siteData).body;
+  assert.match(page, /PayPal-hosted checkout pages/i);
+  assert.match(page, /taken to PayPal to enter your payment details/i);
+  assert.match(page, /We do not collect or store your card details through this website/i);
+});
