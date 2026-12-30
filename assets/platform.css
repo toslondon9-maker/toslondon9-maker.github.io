@@ -10453,3 +10453,79 @@ html[data-theme="dark"] .aiMentorPage .aiMentorClosing h2 {
 @media (max-width: 700px) {
   .resourcesPage__quotesDisclosure > summary { padding: 1rem; }
 }
+
+
+/* Responsive header safety fix — keep the brand on its own row so enlarged
+   browser zoom cannot force the navigation underneath or over the logo. */
+@media (min-width: 801px) {
+  .siteHeader,
+  .site-header {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas:
+      "brand"
+      "actions";
+    align-items: center;
+    justify-content: stretch;
+    gap: .55rem;
+    min-height: 0;
+    padding: .65rem clamp(1rem, 3vw, 2.5rem);
+  }
+
+  .siteHeader > .brand,
+  .site-header > .brand {
+    grid-area: brand;
+    justify-self: start;
+    align-self: center;
+    flex: none;
+    min-width: 0;
+    max-width: 100%;
+    margin: 0;
+  }
+
+  .siteHeader .brand img[src$="digital-key-lockup.svg"] {
+    width: clamp(250px, 28vw, 420px);
+    max-width: 100%;
+    height: auto;
+  }
+
+  .siteHeader__actions {
+    grid-area: actions;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: flex-end;
+    gap: .5rem .75rem;
+    width: 100%;
+    min-width: 0;
+    margin: 0;
+  }
+
+  .siteHeader__actions > .siteNav {
+    display: flex;
+    flex: 1 1 42rem;
+    width: auto;
+    min-width: 0;
+  }
+
+  .siteHeader__actions > .siteNav ul {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    align-items: center;
+    gap: .2rem clamp(.35rem, .65vw, .75rem);
+    width: 100%;
+    min-width: 0;
+  }
+
+  .siteHeader__actions > .siteNav a {
+    white-space: normal;
+    text-align: center;
+  }
+
+  .siteHeader__actions > .languageSwitch--header,
+  .siteHeader__actions > .themeSwitch--header {
+    flex: 0 0 auto;
+    margin: 0;
+  }
+}
