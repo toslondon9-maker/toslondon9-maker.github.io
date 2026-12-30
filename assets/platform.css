@@ -10455,9 +10455,9 @@ html[data-theme="dark"] .aiMentorPage .aiMentorClosing h2 {
 }
 
 
-/* Responsive header safety fix — keep the brand on its own row so enlarged
-   browser zoom cannot force the navigation underneath or over the logo. */
-@media (min-width: 801px) {
+/* Desktop header fix: keep the brand and navigation on separate rows.
+   The existing <=1439px rule intentionally switches to the compact menu. */
+@media (min-width: 1440px) {
   .siteHeader,
   .site-header {
     display: grid;
@@ -10467,9 +10467,9 @@ html[data-theme="dark"] .aiMentorPage .aiMentorClosing h2 {
       "actions";
     align-items: center;
     justify-content: stretch;
-    gap: .55rem;
+    gap: .35rem;
     min-height: 0;
-    padding: .65rem clamp(1rem, 3vw, 2.5rem);
+    padding: .5rem clamp(1.25rem, 2.5vw, 2.5rem);
   }
 
   .siteHeader > .brand,
@@ -10477,16 +10477,23 @@ html[data-theme="dark"] .aiMentorPage .aiMentorClosing h2 {
     grid-area: brand;
     justify-self: start;
     align-self: center;
+    display: inline-flex;
     flex: none;
     min-width: 0;
     max-width: 100%;
     margin: 0;
   }
 
-  .siteHeader .brand img[src$="digital-key-lockup.svg"] {
-    width: clamp(250px, 28vw, 420px);
+  .siteHeader .brand img.brand__mark {
+    width: clamp(9rem, 14vw, 13rem);
     max-width: 100%;
     height: auto;
+  }
+
+  .siteHeader .brand__wordmark {
+    min-width: 0;
+    width: auto;
+    white-space: normal;
   }
 
   .siteHeader__actions {
@@ -10495,7 +10502,7 @@ html[data-theme="dark"] .aiMentorPage .aiMentorClosing h2 {
     flex-wrap: wrap;
     align-items: center;
     justify-content: flex-end;
-    gap: .5rem .75rem;
+    gap: .25rem .75rem;
     width: 100%;
     min-width: 0;
     margin: 0;
@@ -10503,7 +10510,7 @@ html[data-theme="dark"] .aiMentorPage .aiMentorClosing h2 {
 
   .siteHeader__actions > .siteNav {
     display: flex;
-    flex: 1 1 42rem;
+    flex: 1 1 40rem;
     width: auto;
     min-width: 0;
   }
@@ -10513,7 +10520,7 @@ html[data-theme="dark"] .aiMentorPage .aiMentorClosing h2 {
     flex-wrap: wrap;
     justify-content: flex-end;
     align-items: center;
-    gap: .2rem clamp(.35rem, .65vw, .75rem);
+    gap: .15rem clamp(.35rem, .65vw, .75rem);
     width: 100%;
     min-width: 0;
   }
@@ -10525,7 +10532,12 @@ html[data-theme="dark"] .aiMentorPage .aiMentorClosing h2 {
 
   .siteHeader__actions > .languageSwitch--header,
   .siteHeader__actions > .themeSwitch--header {
+    display: flex;
     flex: 0 0 auto;
     margin: 0;
+  }
+
+  .siteHeader .mobileNav {
+    display: none;
   }
 }
