@@ -10460,13 +10460,11 @@ html[data-theme="dark"] .aiMentorPage .aiMentorClosing h2 {
 @media (min-width: 1440px) {
   .siteHeader,
   .site-header {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr);
-    grid-template-areas:
-      "brand"
-      "actions";
+    display: flex;
+    flex-direction: column;
+    flex-wrap: nowrap;
     align-items: center;
-    justify-content: stretch;
+    justify-content: space-between;
     gap: .35rem;
     min-height: 0;
     padding: .5rem clamp(1.25rem, 2.5vw, 2.5rem);
@@ -10474,9 +10472,7 @@ html[data-theme="dark"] .aiMentorPage .aiMentorClosing h2 {
 
   .siteHeader > .brand,
   .site-header > .brand {
-    grid-area: brand;
-    justify-self: start;
-    align-self: center;
+    align-self: flex-start;
     display: inline-flex;
     flex: none;
     min-width: 0;
@@ -10497,8 +10493,8 @@ html[data-theme="dark"] .aiMentorPage .aiMentorClosing h2 {
   }
 
   .siteHeader__actions {
-    grid-area: actions;
     display: flex;
+    flex: 0 0 auto;
     flex-wrap: wrap;
     align-items: center;
     justify-content: flex-end;
