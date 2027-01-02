@@ -10691,3 +10691,110 @@ html[data-theme="dark"] .aiMentorPage .aiMentorClosing h2 {
     min-width: 0 !important;
   }
 }
+
+
+/* 2027-01-02: responsive header correction for laptop and mid-size desktop
+   widths. The full eight-link navigation needs more horizontal room than
+   many browser windows provide, especially when browser zoom is increased.
+   Switch to the existing accessible menu before the brand and links collide. */
+@media (min-width: 801px) and (max-width: 1700px) {
+  .siteHeader,
+  .site-header {
+    box-sizing: border-box !important;
+    display: flex !important;
+    flex-flow: row nowrap !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+    gap: 1rem !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    height: auto !important;
+    min-height: 110px !important;
+    max-height: none !important;
+    padding: .75rem clamp(1rem, 2.5vw, 2rem) !important;
+    overflow: visible !important;
+  }
+
+  .siteHeader > .brand,
+  .site-header > .brand {
+    box-sizing: border-box !important;
+    display: inline-flex !important;
+    flex: 1 1 auto !important;
+    align-items: center !important;
+    gap: .75rem !important;
+    width: auto !important;
+    min-width: 0 !important;
+    max-width: calc(100% - 4.5rem) !important;
+    margin: 0 !important;
+  }
+
+  .siteHeader .brand img.brand__mark,
+  .site-header .brand img.brand__mark {
+    display: block !important;
+    flex: 0 1 8rem !important;
+    width: clamp(6.5rem, 10vw, 8rem) !important;
+    max-width: 8rem !important;
+    height: auto !important;
+  }
+
+  .siteHeader .brand__wordmark,
+  .site-header .brand__wordmark {
+    display: grid !important;
+    flex: 1 1 auto !important;
+    width: auto !important;
+    min-width: 0 !important;
+    max-width: 100% !important;
+    white-space: normal !important;
+  }
+
+  .siteHeader .brand__wordmark > span,
+  .site-header .brand__wordmark > span {
+    font-size: clamp(1rem, 1.25vw, 1.3rem) !important;
+    line-height: 1.03 !important;
+    letter-spacing: .045em !important;
+  }
+
+  .siteHeader .brand__wordmark small,
+  .site-header .brand__wordmark small {
+    font-size: .54rem !important;
+    line-height: 1.2 !important;
+    letter-spacing: .1em !important;
+  }
+
+  .siteHeader__actions {
+    display: flex !important;
+    flex: 0 0 48px !important;
+    align-items: center !important;
+    justify-content: flex-end !important;
+    width: 48px !important;
+    min-width: 48px !important;
+    margin: 0 !important;
+  }
+
+  .siteHeader__actions > .siteNav,
+  .siteHeader__actions > .languageSwitch--header,
+  .siteHeader__actions > .themeSwitch--header {
+    display: none !important;
+  }
+
+  .siteHeader .mobileNav,
+  .site-header .mobileNav {
+    display: block !important;
+    flex: 0 0 48px !important;
+    width: 48px !important;
+    margin: 0 !important;
+  }
+
+  .siteHeader .mobileNav__toggle,
+  .site-header .mobileNav__toggle {
+    display: grid !important;
+    width: 48px !important;
+    min-width: 48px !important;
+    min-height: 48px !important;
+  }
+
+  .siteHeader .mobileNav__panel[hidden],
+  .site-header .mobileNav__panel[hidden] {
+    display: none !important;
+  }
+}
